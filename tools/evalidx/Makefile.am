@@ -10,7 +10,7 @@ evalidx_SOURCES = evalidx.cpp
 evalidx_CPPFLAGS = @idb_common_includes@ $(AM_CPPFLAGS)
 evalidx_LDFLAGS = @idb_common_ldflags@ -ldmlpackageproc -lexecplan -ljoblist -lrowgroup -lwriteengine -lbrm \
 -ldataconvert -lcacheutils -ldmlpackage -lmessageqcpp -lloggingcpp -lconfigcpp -lrwlock -l@boost_thread_lib@ -lxml2 \
--ljoiner -loamcpp -lsnmpmanager -l@boost_filesystem_lib@ -l@boost_date_time_lib@ @netsnmp_libs@ -lmulticast -lfuncexp \
+-ljoiner -loamcpp -lsnmpmanager -l@boost_filesystem_lib@ -l@boost_date_time_lib@ -lmulticast -lfuncexp \
 $(AM_LDFLAGS)
 
 test:

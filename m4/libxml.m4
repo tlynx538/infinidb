@@ -1,0 +1,1 @@
+/opt/homebrew/opt/libxml2/share/aclocal/libxml.m4

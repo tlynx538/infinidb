@@ -25,7 +25,7 @@ AM_LDFLAGS = $(idb_ldflags)
 bin_PROGRAMS = ddldriver
 ddldriver_SOURCES = ddldriver.cpp
 ddldriver_CPPFLAGS = @idb_common_includes@ $(AM_CPPFLAGS)
-ddldriver_LDFLAGS = @idb_common_ldflags@ @idb_write_libs@ @idb_common_libs@ @netsnmp_libs@ $(AM_LDFLAGS)
+ddldriver_LDFLAGS = @idb_common_ldflags@ @idb_write_libs@ @idb_common_libs@ $(AM_LDFLAGS)
 
 test:
 

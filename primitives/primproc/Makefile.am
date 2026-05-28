@@ -39,7 +39,7 @@ PrimProc_SOURCES = primproc.cpp \
         umsocketselector.cpp
 PrimProc_CPPFLAGS = -I../blockcache -I../linux-port $(AM_CPPFLAGS)
 PrimProc_CXXFLAGS = $(march_flags) $(AM_CXXFLAGS)
-PrimProc_LDFLAGS = $(idb_common_ldflags) $(idb_write_libs) $(idb_common_libs) -lthreadpool -lcacheutils $(netsnmp_libs) $(AM_LDFLAGS)
+PrimProc_LDFLAGS = $(idb_common_ldflags) $(idb_write_libs) $(idb_common_libs) -lthreadpool -lcacheutils  $(AM_LDFLAGS)
 PrimProc_LDADD = ../blockcache/libdbbc.a ../linux-port/libprocessor.a
 
 test:

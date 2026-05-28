@@ -25,7 +25,7 @@ AM_LDFLAGS = $(idb_ldflags)
 bin_PROGRAMS = sendtrap
 sendtrap_SOURCES = sendtrap.cpp
 sendtrap_CPPFLAGS = @idb_common_includes@ $(AM_CPPFLAGS)
-sendtrap_LDFLAGS = @idb_common_ldflags@ @idb_common_libs@ @idb_write_libs@ @netsnmp_libs@ $(AM_LDFLAGS)
+sendtrap_LDFLAGS = @idb_common_ldflags@ @idb_common_libs@ @idb_write_libs@ $(AM_LDFLAGS)
 
 test:
 

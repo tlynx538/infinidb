@@ -69,7 +69,7 @@ docs:
 
 bootstrap:
 	./build/genVersion.sh --prefix=$(prefix)
-	for subdir in dbcon ddlproc dmlproc exemgr mysql net-snmp oam \
+	for subdir in dbcon ddlproc dmlproc exemgr mysql oam \
 		oamapps decomsvr primitives procmgr procmon qa snmpd tools utils versioning \
 		writeengine ; do \
 		if test -f $$subdir/Makefile; then \
@@ -78,7 +78,7 @@ bootstrap:
 	done
 
 clean: clean-am
-	for subdir in dbcon ddlproc dmlproc exemgr mysql net-snmp oam \
+	for subdir in dbcon ddlproc dmlproc exemgr mysql oam \
 		oamapps decomsvr primitives procmgr procmon qa snmpd tools utils versioning \
 		writeengine ; do \
 		if test -f $$subdir/Makefile; then \

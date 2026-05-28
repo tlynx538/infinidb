@@ -25,7 +25,7 @@ AM_LDFLAGS = $(idb_ldflags)
 bin_PROGRAMS = dmldriver
 dmldriver_SOURCES = dmldriver.cpp tpchrf2.cpp dmlif.cpp
 dmldriver_CPPFLAGS = @idb_common_includes@ $(AM_CPPFLAGS)
-dmldriver_LDFLAGS = @idb_common_ldflags@ @idb_write_libs@ @idb_common_libs@ @netsnmp_libs@ $(AM_LDFLAGS)
+dmldriver_LDFLAGS = @idb_common_ldflags@ @idb_write_libs@ @idb_common_libs@ $(AM_LDFLAGS)
 
 test:
 

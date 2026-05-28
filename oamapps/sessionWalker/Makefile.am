@@ -25,7 +25,7 @@ AM_LDFLAGS = $(idb_ldflags)
 bin_PROGRAMS = sessionWalker
 sessionWalker_SOURCES = sessionwalker.cpp
 sessionWalker_CPPFLAGS = @idb_common_includes@ $(AM_CPPFLAGS)
-sessionWalker_LDFLAGS = @idb_common_ldflags@ @idb_common_libs@ @idb_write_libs@ @netsnmp_libs@ $(AM_LDFLAGS)
+sessionWalker_LDFLAGS = @idb_common_ldflags@ @idb_common_libs@ @idb_write_libs@ $(AM_LDFLAGS)
 
 test:
 

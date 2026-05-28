@@ -9,7 +9,7 @@ bin_PROGRAMS = brmtest
 brmtest_SOURCES = brmtest.cpp locks.cpp
 brmtest_CPPFLAGS = -I@prefix@/Calpont/include -I/usr/include/libxml2 $(AM_CPPFLAGS)
 brmtest_LDFLAGS = @idb_common_ldflags@ -lexecplan -ljoblist -lrowgroup -ldataconvert -lloggingcpp -l@boost_thread_lib@ -lbrm -lmessageqcpp -lrwlock -lconfigcpp -lxml2 -ljoiner \
--loamcpp -lsnmpmanager -l@boost_filesystem_lib@ -l@boost_date_time_lib@ @netsnmp_libs@ -lmulticast -lfuncexp $(AM_LDFLAGS)
+-loamcpp -lsnmpmanager -l@boost_filesystem_lib@ -l@boost_date_time_lib@ -lmulticast -lfuncexp $(AM_LDFLAGS)
 
 test:
 

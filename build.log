@@ -1,0 +1,6 @@
+ cd . && /bin/sh /Users/vjaiwantx/experimental/infinidb/missing --run automake-1.9 --gnu  Makefile
+/Users/vjaiwantx/experimental/infinidb/missing: line 85: automake-1.9: command not found
+WARNING: 'automake-1.9' is missing on your system.
+         You should only need it if you modified 'Makefile.am' or
+         'configure.ac' or m4 files included by 'configure.ac'.
+make: *** [Makefile.in] Error 127

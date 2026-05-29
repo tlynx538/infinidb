@@ -22,7 +22,7 @@
 #ifdef _MSC_VER
 #include <unordered_set>
 #else
-#include <tr1/unordered_set>
+#include <unordered_set>
 #endif
 #include "hasher.h"
 #include "lbidlist.h"
@@ -331,8 +331,8 @@ void TupleJoiner::doneInserting()
 
 	finished = true;
 	for (col = 0; col < smallKeyColumns.size(); col++) {
-		tr1::unordered_set<int64_t> uniquer;
-		tr1::unordered_set<int64_t>::iterator uit;
+		std::unordered_set<int64_t> uniquer;
+		std::unordered_set<int64_t>::iterator uit;
 		sthash_t::iterator sthit;
 		hash_t::iterator hit;
 		typelesshash_t::iterator thit;

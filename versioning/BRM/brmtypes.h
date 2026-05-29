@@ -34,7 +34,7 @@
 #include "logicalpartition.h"
 
 #ifndef _MSC_VER
-#include <tr1/unordered_map>
+#include <unordered_map>
 #ifndef _UNORDERED_MAP_FIX_
 #define _UNORDERED_MAP_FIX_
 #ifndef __LP64__
@@ -153,7 +153,7 @@ struct CPMaxMin {
 	int64_t min;
 	int32_t seqNum;
 };
-typedef std::tr1::unordered_map<LBID_t, CPMaxMin> CPMaxMinMap_t;
+typedef std::unordered_map<LBID_t, CPMaxMin> CPMaxMinMap_t;
 
 // @bug 2117 - Add second CP struct to use in merging CP info
 
@@ -176,12 +176,12 @@ struct CPMaxMinMerge {
 	execplan::CalpontSystemCatalog::ColDataType type;
 	bool    newExtent;
 };
-typedef std::tr1::unordered_map<LBID_t, CPMaxMinMerge> CPMaxMinMergeMap_t;
+typedef std::unordered_map<LBID_t, CPMaxMinMerge> CPMaxMinMergeMap_t;
 
 
 // end of bug 2117
 
-typedef std::tr1::unordered_map<execplan::CalpontSystemCatalog::OID, execplan::CalpontSystemCatalog::OID> OidsMap_t;
+typedef std::unordered_map<execplan::CalpontSystemCatalog::OID, execplan::CalpontSystemCatalog::OID> OidsMap_t;
 
 struct ExtentInfo {
 	execplan::CalpontSystemCatalog::OID oid;
@@ -200,7 +200,7 @@ struct FileInfo {
 	uint16_t	compType;	  // compression type
 };
 
-typedef std::tr1::unordered_map<execplan::CalpontSystemCatalog::OID, ExtentInfo> ExtentsInfoMap_t;
+typedef std::unordered_map<execplan::CalpontSystemCatalog::OID, ExtentInfo> ExtentsInfoMap_t;
 
 enum LockState {
 	LOADING,

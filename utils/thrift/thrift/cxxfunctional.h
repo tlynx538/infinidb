@@ -72,16 +72,16 @@
   #include <functional>
 
   namespace apache { namespace thrift { namespace stdcxx {
-    using ::std::tr1::function;
-    using ::std::tr1::bind;
+    using ::std::std::function;
+    using ::std::std::bind;
 
     namespace placeholders {
-      using ::std::tr1::placeholders::_1;
-      using ::std::tr1::placeholders::_2;
-      using ::std::tr1::placeholders::_3;
-      using ::std::tr1::placeholders::_4;
-      using ::std::tr1::placeholders::_5;
-      using ::std::tr1::placeholders::_6;
+      using ::std::std::placeholders::_1;
+      using ::std::std::placeholders::_2;
+      using ::std::std::placeholders::_3;
+      using ::std::std::placeholders::_4;
+      using ::std::std::placeholders::_5;
+      using ::std::std::placeholders::_6;
     } // apache::thrift::stdcxx::placeholders
   }}} // apache::thrift::stdcxx
 
@@ -103,19 +103,19 @@
   }}} // apache::thrift::stdcxx
 
 #elif _THRIFT_USING_GNU_LIBSTDCXX
-  #include <tr1/functional>
+  #include <functional>
 
   namespace apache { namespace thrift { namespace stdcxx {
-    using ::std::tr1::function;
-    using ::std::tr1::bind;
+    using ::std::std::function;
+    using ::std::std::bind;
 
     namespace placeholders {
-      using ::std::tr1::placeholders::_1;
-      using ::std::tr1::placeholders::_2;
-      using ::std::tr1::placeholders::_3;
-      using ::std::tr1::placeholders::_4;
-      using ::std::tr1::placeholders::_5;
-      using ::std::tr1::placeholders::_6;
+      using ::std::std::placeholders::_1;
+      using ::std::std::placeholders::_2;
+      using ::std::std::placeholders::_3;
+      using ::std::std::placeholders::_4;
+      using ::std::std::placeholders::_5;
+      using ::std::std::placeholders::_6;
     } // apache::thrift::stdcxx::placeholders
   }}} // apache::thrift::stdcxx
 #endif

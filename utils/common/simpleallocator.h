@@ -38,8 +38,8 @@
 namespace utils
 {
 
-// A specialized allocator for std::tr1::unordered_multimap<uint64_t, uint64_t> based joiner
-// or std::tr1::unordered_map<uint8_t*, uint8_t*> based aggregation.
+// A specialized allocator for std::std::unordered_multimap<uint64_t, uint64_t> based joiner
+// or std::std::unordered_map<uint8_t*, uint8_t*> based aggregation.
 // User shall initialize a pool and pass it to allocator, release the pool when map is done.
 template<typename T> class SimpleAllocator;
 

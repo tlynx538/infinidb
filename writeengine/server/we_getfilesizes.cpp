@@ -95,9 +95,9 @@ size_t readFillBuffer(
 	return totalBytesRead;
 }
 
-off64_t getCompressedDataSize(string& fileName)
+off_t getCompressedDataSize(string& fileName)
 {
-		off64_t dataSize = 0;
+		off_t dataSize = 0;
 		IDBDataFile* pFile = 0;
 		size_t nBytes;
 		// Some IDBPolicy functions can throw exceptions, caller will catch it
@@ -191,7 +191,7 @@ struct ColumnThread
 				char fileName[200];
 				(void)fileOp.getFileName( fOid, fileName, rootList[i], entries[0].partitionNum, entries[0].segmentNum);
 				string aFile(fileName); //convert between char* and string
-				off64_t fileSize = 0;
+				off_t fileSize = 0;
 				if (fReportRealUse && (fCompressionType > 0))
 				{
 					try {

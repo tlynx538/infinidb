@@ -388,7 +388,7 @@ int ColumnBufferCompressed::compressAndFlush( bool bFinishingFile )
     Stats::startParseEvent(WE_STATS_WRITE_COL);
 #endif
 
-    off64_t   fileOffset = fFile->tell();
+    off_t   fileOffset = fFile->tell();
     size_t nitems =  fFile->write(compressedOutBuf, outputLen) / outputLen;
     if (nitems != 1)
         return ERR_FILE_WRITE;

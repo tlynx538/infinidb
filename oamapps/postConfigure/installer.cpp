@@ -43,7 +43,9 @@
 #include "stdio.h"
 #include "ctype.h"
 #include <netdb.h>
+#ifdef __linux__
 #include <sys/sysinfo.h>
+#endif
 
 #include "liboamcpp.h"
 #include "configcpp.h"

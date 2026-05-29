@@ -4703,7 +4703,7 @@ int WriteEngineWrapper::AddLBIDtoList(const TxnID     txnid,
 
     BRM::LBID_t     startingLBID;
     SP_TxnLBIDRec_t spTxnLBIDRec;
-    std::tr1::unordered_map<TxnID, SP_TxnLBIDRec_t>::iterator mapIter;
+    std::unordered_map<TxnID, SP_TxnLBIDRec_t>::iterator mapIter;
 
     // Find the set of extent starting LBIDs for this transaction. If not found, then create it.
     mapIter = m_txnLBIDMap.find(txnid);
@@ -4749,7 +4749,7 @@ int WriteEngineWrapper::AddLBIDtoList(const TxnID     txnid,
     {
 //        cout << "Trimming the LBID list for " << txnid << ". LBID count is " << spTxnLBIDRec->m_LBIDMap.size() << endl;
         uint32_t firstDrop = spTxnLBIDRec->m_lastSeqnum - 1000;
-        std::tr1::unordered_map<BRM::LBID_t, uint32_t>::iterator iter;
+        std::unordered_map<BRM::LBID_t, uint32_t>::iterator iter;
         for (iter = spTxnLBIDRec->m_LBIDMap.begin(); iter != spTxnLBIDRec->m_LBIDMap.end();)
         {
             if ((*iter).second < firstDrop)
@@ -4780,7 +4780,7 @@ int WriteEngineWrapper::AddLBIDtoList(const TxnID     txnid,
 int WriteEngineWrapper::RemoveTxnFromLBIDMap(const TxnID txnid)
 {
     int rtn = 0;
-    std::tr1::unordered_map<TxnID, SP_TxnLBIDRec_t>::iterator mapIter;
+    std::unordered_map<TxnID, SP_TxnLBIDRec_t>::iterator mapIter;
 
     // Find the set of extent starting LBIDs for this transaction. If not found, then create it.
     try

@@ -25,7 +25,7 @@
 #ifdef _MSC_VER
 #include <unordered_map>
 #else
-#include <tr1/unordered_map>
+#include <unordered_map>
 #endif
 #include <fstream>
 #include <sstream>
@@ -34,7 +34,7 @@
 #ifdef _MSC_VER
 #include <unordered_set>
 #else
-#include <tr1/unordered_set>
+#include <unordered_set>
 #endif
 #include <utility>
 //#define NDEBUG

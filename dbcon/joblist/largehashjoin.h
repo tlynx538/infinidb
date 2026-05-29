@@ -36,7 +36,7 @@
 #ifdef _MSC_VER
 #include <unordered_map>
 #else
-#include <tr1/unordered_map>
+#include <unordered_map>
 #endif
 
 #include <boost/thread.hpp>
@@ -135,10 +135,10 @@ public:
 
 	// @Bug 867 - Changed the unordered_map to an unordered_multimap and changed the value to be RIDs rather than a list of ElementType to reduce
 	// memory utilization and to increase the performance of loading the map.
-	// typedef std::tr1::unordered_map<typename element_t::second_type, std::list<element_t>, HjHasher<element_t> > hash_t;
-	typedef typename std::tr1::unordered_multimap<typename element_t::second_type, typename element_t::first_type> hash_t;
-	typedef typename std::tr1::unordered_multimap<typename element_t::second_type, typename element_t::first_type>::iterator hashIter_t;
-	typedef typename std::tr1::unordered_multimap<typename element_t::second_type, typename element_t::first_type>::value_type hashPair_t;
+	// typedef std::unordered_map<typename element_t::second_type, std::list<element_t>, HjHasher<element_t> > hash_t;
+	typedef typename std::unordered_multimap<typename element_t::second_type, typename element_t::first_type> hash_t;
+	typedef typename std::unordered_multimap<typename element_t::second_type, typename element_t::first_type>::iterator hashIter_t;
+	typedef typename std::unordered_multimap<typename element_t::second_type, typename element_t::first_type>::value_type hashPair_t;
 
 	// allow each thread to have its own pointers
 	struct control_struct {

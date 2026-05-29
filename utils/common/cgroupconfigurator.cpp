@@ -18,17 +18,33 @@
 #include "cgroupconfigurator.h"
 #include "configcpp.h"
 #include "logger.h"
+
 #include <fstream>
+#include <iostream>          // ← ADD THIS
+#include <sstream>           // for ostringstream
 #include <boost/regex.hpp>
-#ifdef _MSC_VER
+
+#if defined(_MSC_VER)
 #include "unistd.h"
 #include "sysinfo.h"
+#elif defined(__APPLE__)
+#include <string.h>
+struct sysinfo {
+    unsigned long totalram;
+    unsigned long freeram;
+    unsigned long totalswap;
+    unsigned long freeswap;
+};
+static int sysinfo(struct sysinfo *si) {
+    memset(si, 0, sizeof(*si));
+    return 0;
+}
 #else
 #include <sys/sysinfo.h>
 #endif
+
 using namespace boost;
 using namespace std;
-
 
 // minor space-savers
 #define RETURN_NO_GROUP(err) do { \

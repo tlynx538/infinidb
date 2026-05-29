@@ -42,7 +42,7 @@ using namespace config;
 
 namespace {
 
-mutex mx;
+boost::mutex mx;
 bool catalogLoaded = false;
 
 typedef map<int, string> CatMap;
@@ -100,7 +100,7 @@ Message::Message(const string msg):
 {
 }
 
-void Message::swap(Message& rhs)
+void Message::swap(Message& rhs) noexcept
 {
 	std::swap(fMsgID, rhs.fMsgID);
 	std::swap(fMsg, rhs.fMsg);
@@ -177,7 +177,7 @@ const string Message::lookupMessage(const MessageID& msgid)
 {
 	if (!catalogLoaded)
 	{
-		mutex::scoped_lock lock(mx);
+		boost::mutex::scoped_lock lock(mx);
 		if (!catalogLoaded)
 		{
 			loadCatalog();

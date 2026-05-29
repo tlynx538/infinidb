@@ -33,7 +33,7 @@
 #ifdef _MSC_VER
 #include <unordered_map>
 #else
-#include <tr1/unordered_map>
+#include <unordered_map>
 #endif
 #include <boost/thread/mutex.hpp>
 
@@ -170,7 +170,7 @@ private:
     std::vector<int>    fColWidths;     // Widths associated with fColOIDs
 
     // unordered map where we collect the allocated extents
-    std::tr1::unordered_multimap<OID,AllocExtEntry,AllocExtHasher> fMap;
+    std::unordered_multimap<OID,AllocExtEntry,AllocExtHasher> fMap;
 
     // disable copy constructor and assignment operator
     ExtentStripeAlloc(const ExtentStripeAlloc&);

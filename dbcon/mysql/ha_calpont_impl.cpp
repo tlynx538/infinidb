@@ -30,8 +30,8 @@
 #include <unordered_set>
 #include <stdio.h> 
 #else
-#include <tr1/unordered_map>
-#include <tr1/unordered_set>
+#include <unordered_map>
+#include <unordered_set>
 #endif
 #include <fstream>
 #include <sstream>

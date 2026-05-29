@@ -197,12 +197,12 @@ public:
 #if 0        
         //typedef std::vector<uint64_t> RIDVec;
         typedef std::pair<int64_t, Elem> Results;
-        //typedef std::tr1::unordered_map<uint64_t, Results, TupleHasher, TupleComparator> shmp;
-        //typedef std::tr1::unordered_map<uint64_t, Results, TupleHasher, TupleComparator>::iterator TupleHMIter;
+        //typedef std::unordered_map<uint64_t, Results, TupleHasher, TupleComparator> shmp;
+        //typedef std::unordered_map<uint64_t, Results, TupleHasher, TupleComparator>::iterator TupleHMIter;
         //typedef boost::shared_ptr<TupleHashMap> SHMP;
-        typedef std::tr1::unordered_multimap<uint64_t, Results> TupleHashMap;
+        typedef std::unordered_multimap<uint64_t, Results> TupleHashMap;
         typedef boost::shared_ptr<TupleHashMap> SHMP;
-        typedef std::tr1::unordered_multimap<uint64_t, Results>::iterator TupleHMIter;
+        typedef std::unordered_multimap<uint64_t, Results>::iterator TupleHMIter;
         typedef std::pair<TupleHMIter, TupleHMIter> HashItPair;
         HashItPair hashItPair;
         
@@ -269,8 +269,8 @@ public:
 #if 0       
         typedef std::vector<uint64_t> RIDVec;
         typedef std::pair<uint64_t, RIDVec> Results;
-        typedef std::tr1::unordered_map<char*, Results, TupleHasher1, TupleComparator1> TupleHashMap1;
-        typedef std::tr1::unordered_map<char*, Results, TupleHasher1, TupleComparator1>::iterator TupleHMIter1;
+        typedef std::unordered_map<char*, Results, TupleHasher1, TupleComparator1> TupleHashMap1;
+        typedef std::unordered_map<char*, Results, TupleHasher1, TupleComparator1>::iterator TupleHMIter1;
         typedef boost::shared_ptr<TupleHashMap1> SHMP1;
 
         SHMP1 shmp;
@@ -324,8 +324,8 @@ public:
 #if 1       
         //typedef std::vector<uint64_t> RIDVec;
         //typedef std::pair<uint64_t, RIDVec> Results;
-        typedef std::tr1::unordered_map<char*, int64_t, TupleHasher1, TupleComparator1> TupleHashMap1;
-        typedef std::tr1::unordered_map<char*, int64_t, TupleHasher1, TupleComparator1>::iterator TupleHMIter1;
+        typedef std::unordered_map<char*, int64_t, TupleHasher1, TupleComparator1> TupleHashMap1;
+        typedef std::unordered_map<char*, int64_t, TupleHasher1, TupleComparator1>::iterator TupleHMIter1;
         typedef boost::shared_ptr<TupleHashMap1> SHMP1;
         vector<TupleType> vt;
         vt.reserve(size/10*4);
@@ -1073,12 +1073,12 @@ public:
 #if 0
         //typedef std::vector<uint64_t> RIDVec;
         typedef std::pair<int64_t, Elem> Results;
-        //typedef std::tr1::unordered_map<uint64_t, Results, TupleHasher, TupleComparator> shmp;
-        //typedef std::tr1::unordered_map<uint64_t, Results, TupleHasher, TupleComparator>::iterator TupleHMIter;
+        //typedef std::unordered_map<uint64_t, Results, TupleHasher, TupleComparator> shmp;
+        //typedef std::unordered_map<uint64_t, Results, TupleHasher, TupleComparator>::iterator TupleHMIter;
         //typedef boost::shared_ptr<TupleHashMap> SHMP;
-        typedef std::tr1::unordered_multimap<uint64_t, Results> TupleHashMap;
+        typedef std::unordered_multimap<uint64_t, Results> TupleHashMap;
         typedef boost::shared_ptr<TupleHashMap> SHMP;
-        typedef std::tr1::unordered_multimap<uint64_t, Results>::iterator TupleHMIter;
+        typedef std::unordered_multimap<uint64_t, Results>::iterator TupleHMIter;
         typedef std::pair<TupleHMIter, TupleHMIter> HashItPair;
         HashItPair hashItPair;
         
@@ -1143,8 +1143,8 @@ public:
 #if 0    
         typedef std::vector<uint64_t> RIDVec;
         typedef std::pair<uint64_t, RIDVec> Results;
-        typedef std::tr1::unordered_map<char*, Results, TupleHasher, TupleComparator> TupleHashMap1;
-        typedef std::tr1::unordered_map<char*, Results, TupleHasher, TupleComparator>::iterator TupleHMIter1;
+        typedef std::unordered_map<char*, Results, TupleHasher, TupleComparator> TupleHashMap1;
+        typedef std::unordered_map<char*, Results, TupleHasher, TupleComparator>::iterator TupleHMIter1;
         typedef boost::shared_ptr<TupleHashMap1> SHMP1;
 
         SHMP1 shmp;
@@ -1200,8 +1200,8 @@ public:
         
         //typedef std::vector<uint64_t> RIDVec;
         typedef std::pair<uint64_t, uint64_t> Results;
-        typedef std::tr1::unordered_multimap<char*, Results, TupleHasher, TupleComparator> TupleHashMap;
-        typedef std::tr1::unordered_multimap<char*, Results, TupleHasher, TupleComparator>::iterator TupleHMIter;
+        typedef std::unordered_multimap<char*, Results, TupleHasher, TupleComparator> TupleHashMap;
+        typedef std::unordered_multimap<char*, Results, TupleHasher, TupleComparator>::iterator TupleHMIter;
         typedef boost::shared_ptr<TupleHashMap> SHMP;
         std::pair<TupleHMIter, TupleHMIter> hashItPair;
                 
@@ -1269,13 +1269,13 @@ public:
 		typedef std::list<ElementType> hashList_t;
 		typedef std::list<ElementType>::iterator hashListIter_t;
 
-		//typedef std::tr1::unordered_multimap<ElementType::second_type, ElementType::first_type> hash_t;
-		//typedef std::tr1::unordered_multimap<ElementType::second_type, ElementType::first_type>::iterator hashIter_t;
-		//typedef std::tr1::unordered_multimap<ElementType::second_type, ElementType::first_type>::value_type hashPair_t;
+		//typedef std::unordered_multimap<ElementType::second_type, ElementType::first_type> hash_t;
+		//typedef std::unordered_multimap<ElementType::second_type, ElementType::first_type>::iterator hashIter_t;
+		//typedef std::unordered_multimap<ElementType::second_type, ElementType::first_type>::value_type hashPair_t;
 			
-		typedef std::tr1::unordered_map<ElementType::second_type, hashList_t> hash_t;
-		typedef std::tr1::unordered_map<ElementType::second_type, hashList_t>::iterator hashIter_t;
-		typedef std::tr1::unordered_map<ElementType::second_type, hashList_t>::value_type hashPair_t;
+		typedef std::unordered_map<ElementType::second_type, hashList_t> hash_t;
+		typedef std::unordered_map<ElementType::second_type, hashList_t>::iterator hashIter_t;
+		typedef std::unordered_map<ElementType::second_type, hashList_t>::value_type hashPair_t;
 		
 		hash_t hashmap;
 		hashIter_t it;

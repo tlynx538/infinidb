@@ -24,7 +24,7 @@
 #ifdef _MSC_VER
 #include <unordered_map>
 #else
-#include <tr1/unordered_map>
+#include <unordered_map>
 #endif
 #include <iosfwd>
 #include <boost/shared_ptr.hpp>
@@ -183,7 +183,7 @@ struct cal_table_info
 	bool moreRows; //are there more rows to consume (b/c of limit)
 };
 
-typedef std::tr1::unordered_map<TABLE*, cal_table_info> CalTableMap;
+typedef std::unordered_map<TABLE*, cal_table_info> CalTableMap;
 typedef std::vector<std::string> ColValuesList;
 typedef std::vector<std::string> ColNameList;
 typedef std::map<uint32_t, ColValuesList> TableValuesMap;
@@ -276,7 +276,7 @@ struct cal_connection_info
 	std::vector <execplan::CalpontSystemCatalog::ColType> columnTypes; 
 };
 
-typedef std::tr1::unordered_map<int, cal_connection_info> CalConnMap;
+typedef std::unordered_map<int, cal_connection_info> CalConnMap;
 
 const std::string infinidb_err_msg = "\nThe query includes syntax that is not supported by InfiniDB. Use 'show warnings;' to get more information. Review the Calpont InfiniDB Syntax guide for additional information on supported distributed syntax or consider changing the InfiniDB Operating Mode (infinidb_vtable_mode).";
 

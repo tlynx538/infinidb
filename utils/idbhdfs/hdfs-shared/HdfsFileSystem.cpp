@@ -105,11 +105,11 @@ int HdfsFileSystem::rename(const char *oldpath, const char *newpath)
 	return ret;
 }
 
-off64_t HdfsFileSystem::size(const char* path) const
+off_t HdfsFileSystem::size(const char* path) const
 {
 	hdfsFileInfo* fileinfo;
 	fileinfo = hdfsGetPathInfo(m_fs,path);
-	off64_t retval = (fileinfo ? fileinfo->mSize : -1);
+	off_t retval = (fileinfo ? fileinfo->mSize : -1);
 	if( fileinfo )
 		hdfsFreeFileInfo(fileinfo,1);
 

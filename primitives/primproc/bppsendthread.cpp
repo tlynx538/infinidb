@@ -51,8 +51,8 @@ BPPSendThread::BPPSendThread(uint32_t initMsgsLeft) : die(false), gotException(f
 
 BPPSendThread::~BPPSendThread()
 {
-	mutex::scoped_lock sl(msgQueueLock);
-	mutex::scoped_lock sl2(ackLock);
+	boost::mutex::scoped_lock sl(msgQueueLock);
+	boost::mutex::scoped_lock sl2(ackLock);
 	die = true;
 	queueNotEmpty.notify_one();
 	okToSend.notify_one();
@@ -73,7 +73,7 @@ void BPPSendThread::sendResult(const Msg_t &msg, bool newConnection)
 {
 	if (die)
 		return;
-	mutex::scoped_lock sl(msgQueueLock);
+	boost::mutex::scoped_lock sl(msgQueueLock);
 	if (gotException)
 		throw runtime_error(exceptionString);
 	(void)atomicops::atomicAdd<uint64_t>(&currentByteSize, msg.msg->lengthWithHdrOverhead());
@@ -97,7 +97,7 @@ void BPPSendThread::sendResults(const vector<Msg_t> &msgs, bool newConnection)
 {
 	if (die)
 		return;
-	mutex::scoped_lock sl(msgQueueLock);
+	boost::mutex::scoped_lock sl(msgQueueLock);
 	if (gotException)
 		throw runtime_error(exceptionString);
 	if (!sawAllConnections && newConnection) {
@@ -122,7 +122,7 @@ void BPPSendThread::sendResults(const vector<Msg_t> &msgs, bool newConnection)
 
 void BPPSendThread::sendMore(int num)
 {
-	mutex::scoped_lock sl(ackLock);
+	boost::mutex::scoped_lock sl(ackLock);
 //	cout << "got an ACK for " << num << " msgsLeft=" << msgsLeft << endl;
 	if (num == -1)
 		fcEnabled = false;
@@ -153,7 +153,7 @@ void BPPSendThread::mainLoop()
 	msg.reset(new Msg_t[msgCap]);
 
 	while (!die) {
-		mutex::scoped_lock sl(msgQueueLock);
+		boost::mutex::scoped_lock sl(msgQueueLock);
 		if (msgQueue.empty() && !die) {
 			mainThreadWaiting = true;
 			queueNotEmpty.wait(sl);
@@ -175,7 +175,7 @@ void BPPSendThread::mainLoop()
 		while (msgsSent < msgCount && !die) {
 			uint64_t bsSize;
 			if (msgsLeft <= 0 && fcEnabled && !die) {
-				mutex::scoped_lock sl2(ackLock);
+				boost::mutex::scoped_lock sl2(ackLock);
 				while (msgsLeft <= 0 && fcEnabled && !die) {
 					waiting = true;
 					okToSend.wait(sl2);
@@ -195,7 +195,7 @@ void BPPSendThread::mainLoop()
 				}
 				bsSize = msg[msgsSent].msg->lengthWithHdrOverhead();
 				try {
-					mutex::scoped_lock sl2(*lock);
+					boost::mutex::scoped_lock sl2(*lock);
 					sock->write(*msg[msgsSent].msg);
 					//cout << "sent 1 msg\n";
 				}
@@ -215,8 +215,8 @@ void BPPSendThread::mainLoop()
 
 void BPPSendThread::abort()
 {
-	mutex::scoped_lock sl(msgQueueLock);
-	mutex::scoped_lock sl2(ackLock);
+	boost::mutex::scoped_lock sl(msgQueueLock);
+	boost::mutex::scoped_lock sl2(ackLock);
 	die = true;
 	queueNotEmpty.notify_one();
 	okToSend.notify_one();

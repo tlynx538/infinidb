@@ -28,7 +28,7 @@
 #include <fstream>
 #include <iomanip>
 #ifndef _MSC_VER
-#include <tr1/unordered_set>
+#include <unordered_set>
 #else
 #include <unordered_set>
 #endif
@@ -101,8 +101,8 @@ class FileBufferMgr {
 
 public:
 
-	typedef std::tr1::unordered_set<HashObject_t, bcHasher, bcEqual> filebuffer_uset_t;
-	typedef std::tr1::unordered_set<HashObject_t, bcHasher, bcEqual>::const_iterator filebuffer_uset_iter_t; 
+	typedef std::std::unordered_set<HashObject_t, bcHasher, bcEqual> filebuffer_uset_t;
+	typedef std::std::unordered_set<HashObject_t, bcHasher, bcEqual>::const_iterator filebuffer_uset_iter_t; 
 	typedef std::pair<filebuffer_uset_t::iterator, bool> filebuffer_pair_t; // return type for insert
 
 	typedef std::deque<uint32_t> emptylist_t;

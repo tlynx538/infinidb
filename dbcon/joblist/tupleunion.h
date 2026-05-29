@@ -29,7 +29,7 @@
 
 #include "jobstep.h"
 #ifndef _MSC_VER
-#include <tr1/unordered_set>
+#include <unordered_set>
 #else
 #include <unordered_set>
 #endif
@@ -132,7 +132,7 @@ private:
 		bool operator()(const RowPosition &, const RowPosition &) const;
 	};
 
-	typedef std::tr1::unordered_set<RowPosition, Hasher, Eq,
+	typedef std::unordered_set<RowPosition, Hasher, Eq,
 		utils::STLPoolAllocator<RowPosition> > Uniquer_t;
 
 	boost::scoped_ptr<Uniquer_t> uniquer;

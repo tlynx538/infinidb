@@ -35,7 +35,7 @@
 
 namespace
 {
-    typedef std::tr1::unordered_multimap<WriteEngine::OID,
+    typedef std::unordered_multimap<WriteEngine::OID,
                                 WriteEngine::AllocExtEntry,
                                 WriteEngine::AllocExtHasher> AllocExtMap;
     typedef AllocExtMap::iterator       AllocExtMapIter;

@@ -524,15 +524,15 @@ uint8_t WE_DMLCommandProc::processSingleInsert(messageqcpp::ByteStream& bs, std:
 	if (idbdatafile::IDBPolicy::useHdfs())
 	{
 		//save the extent info to mark them invalid, after flush, the meta file will be gone.
-		std::tr1::unordered_map<TxnID, SP_TxnLBIDRec_t>::iterator mapIter;
-		std::tr1::unordered_map<TxnID, SP_TxnLBIDRec_t>	m_txnLBIDMap = fWEWrapper.getTxnMap();
+		std::unordered_map<TxnID, SP_TxnLBIDRec_t>::iterator mapIter;
+		std::unordered_map<TxnID, SP_TxnLBIDRec_t>	m_txnLBIDMap = fWEWrapper.getTxnMap();
 		try
 		{
 			mapIter = m_txnLBIDMap.find(txnid.id);
 			if (mapIter != m_txnLBIDMap.end())
 			{
 				SP_TxnLBIDRec_t spTxnLBIDRec = (*mapIter).second;
-				std::tr1::unordered_map<BRM::LBID_t, uint32_t> ::iterator listIter = spTxnLBIDRec->m_LBIDMap.begin();
+				std::unordered_map<BRM::LBID_t, uint32_t> ::iterator listIter = spTxnLBIDRec->m_LBIDMap.begin();
 				while (listIter != spTxnLBIDRec->m_LBIDMap.end())
 				{
 					lbidList.push_back(listIter->first);
@@ -2782,15 +2782,15 @@ uint8_t WE_DMLCommandProc::processFlushFiles(messageqcpp::ByteStream& bs, std::s
 	if (idbdatafile::IDBPolicy::useHdfs())
 	{
 		//save the extent info to mark them invalid, after flush, the meta file will be gone.
-		std::tr1::unordered_map<TxnID, SP_TxnLBIDRec_t>::iterator mapIter;
-		std::tr1::unordered_map<TxnID, SP_TxnLBIDRec_t>  m_txnLBIDMap = fWEWrapper.getTxnMap();
+		std::unordered_map<TxnID, SP_TxnLBIDRec_t>::iterator mapIter;
+		std::unordered_map<TxnID, SP_TxnLBIDRec_t>  m_txnLBIDMap = fWEWrapper.getTxnMap();
 		try
 		{
 			mapIter = m_txnLBIDMap.find(txnId);
 			if (mapIter != m_txnLBIDMap.end())
 			{
 				SP_TxnLBIDRec_t spTxnLBIDRec = (*mapIter).second;
-				std::tr1::unordered_map<BRM::LBID_t, uint32_t> ::iterator listIter = spTxnLBIDRec->m_LBIDMap.begin();
+				std::unordered_map<BRM::LBID_t, uint32_t> ::iterator listIter = spTxnLBIDRec->m_LBIDMap.begin();
 				while (listIter != spTxnLBIDRec->m_LBIDMap.end())
 				{
 					lbidList.push_back(listIter->first);

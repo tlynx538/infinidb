@@ -53,13 +53,13 @@ public:
 	HdfsRdwrFileBuffer(HdfsRdwrMemBuffer* pMemBuffer) throw (std::exception);
 	/* virtual */ ~HdfsRdwrFileBuffer();
 
-	/* virtual */ ssize_t pread(void *ptr, off64_t offset, size_t count);
+	/* virtual */ ssize_t pread(void *ptr, off_t offset, size_t count);
 	/* virtual */ ssize_t read(void *ptr, size_t count);
 	/* virtual */ ssize_t write(const void *ptr, size_t count);
-	/* virtual */ int seek(off64_t offset, int whence);
-	/* virtual */ int truncate(off64_t length);
-	/* virtual */ off64_t size();
-	/* virtual */ off64_t tell();
+	/* virtual */ int seek(off_t offset, int whence);
+	/* virtual */ int truncate(off_t length);
+	/* virtual */ off_t size();
+	/* virtual */ off_t tell();
 	/* virtual */ int flush();
 	/* virtual */ time_t mtime();
 

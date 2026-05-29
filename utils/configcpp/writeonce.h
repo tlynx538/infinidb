@@ -27,7 +27,7 @@
 
 #include <string>
 #ifndef _MSC_VER
-#include <tr1/unordered_map>
+#include <unordered_map>
 #else
 #include <unordered_map>
 #endif
@@ -105,7 +105,7 @@ protected:
 
 private:
 	typedef std::pair<std::string, bool> ConfigItem_t;
-	typedef std::tr1::unordered_map<std::string, ConfigItem_t*> EntryMap_t;
+	typedef std::std::unordered_map<std::string, ConfigItem_t*> EntryMap_t;
 
 	static const uint32_t WriteOnceConfigVersion = 1;
 

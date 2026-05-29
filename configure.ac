@@ -116,7 +116,7 @@ CXX_FLAG_CHECK([-Wno-unused-result])
 CXX_FLAG_CHECK([-Wno-format])
 
 AC_MSG_CHECKING(whether to enable debugging)
-AC_SUBST([idb_cppflags], [' '])
+AC_SUBST([idb_cppflags], ['-DSKIP_SNMP'])
 AC_ARG_WITH([debug],
 	AS_HELP_STRING([--with-debug],[include debugging symbols/no optimization]))
 if test "x$with_debug" = "xyes"; then
@@ -129,7 +129,7 @@ else
 	AC_MSG_RESULT(no)
 fi
 AC_SUBST([idbinstall], ['${prefix}'])
-AC_SUBST([idb_ldflags],['-Wl,--rpath -Wl,${idbinstall}/lib -Wl,--no-as-needed -Wl,--add-needed'])
+AC_SUBST([idb_ldflags],['-Wl,-rpath -Wl,${idbinstall}/lib  '])
 
 AC_MSG_CHECKING(for CPU architecture)
 uname=`uname -m`
@@ -150,17 +150,10 @@ AC_SUBST([postdir], ['${idbinstall}/post'])
 AC_SUBST([localdir], ['${idbinstall}/local'])
 AC_SUBST([mysqldir], ['${idbinstall}/mysql'])
 AC_SUBST([mibdir], ['${idbinstall}/share/snmp/mibs'])
-AC_SUBST([netsnmpdir], ['${idbinstall}/include/net-snmp'])
-AC_SUBST([netsnmpsysdir], ['${idbinstall}/include/net-snmp/system'])
-AC_SUBST([netsnmpmachdir], ['${idbinstall}/include/net-snmp/machine'])
-AC_SUBST([netsnmplibrdir], ['${idbinstall}/include/net-snmp/library'])
-AC_SUBST([netsnmpagntdir], ['${idbinstall}/include/net-snmp/agent'])
 AC_SUBST([toolsdir], ['${idbinstall}/tools'])
 
-AC_SUBST([netsnmp_libs], ['-lnetsnmpmibs -lnetsnmpagent -lnetsnmp -lnetsnmpmibs -lnetsnmphelpers'])
 
 AC_SUBST([idb_common_libs], ['-lmessageqcpp -lloggingcpp -lconfigcpp -lidbboot -lboost_idb -lxml2 -lpthread -lrt'])
-AC_SUBST([idb_oam_libs], ['-loamcpp -lsnmpmanager ${netsnmp_libs}'])
 AC_SUBST([idb_brm_libs], ['-lbrm -lidbdatafile -lcacheutils -lrwlock ${idb_oam_libs} ${idb_common_libs}'])
 AC_SUBST([idb_exec_libs], ['-ljoblist -lexecplan -lwindowfunction -ljoiner -lrowgroup -lfuncexp -ludfsdk -ldataconvert -lcommon -lcompress -lmysqlcl_idb -lquerystats -lquerytele -lthrift -lthreadpool ${idb_brm_libs}'])
 AC_SUBST([idb_write_libs], ['-lddlpackageproc -lddlpackage -ldmlpackageproc -ldmlpackage -lwriteengine -lwriteengineclient -lidbdatafile -lcacheutils ${idb_exec_libs}'])
@@ -182,7 +175,6 @@ AC_CONFIG_FILES([
 	utils/joiner/Makefile
 	utils/rowgroup/Makefile
 	utils/cacheutils/Makefile
-	utils/net-snmp/Makefile
 	utils/funcexp/Makefile
 	utils/udfsdk/Makefile
 	utils/compress/Makefile
@@ -261,6 +253,5 @@ AC_CONFIG_FILES([
 	writeengine/splitter/Makefile
 	writeengine/server/Makefile
 	writeengine/redistribute/Makefile
-	net-snmp/Makefile
 ])
 AC_OUTPUT

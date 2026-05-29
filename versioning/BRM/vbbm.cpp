@@ -34,7 +34,9 @@
 #include <sys/stat.h>
 #include <fcntl.h>
 #ifndef _MSC_VER
+#ifdef __linux__
 #include <ext/stdio_filebuf.h>
+#endif
 #else
 #include <io.h>
 #endif

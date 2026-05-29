@@ -182,3 +182,43 @@ writeengine/.settings/
 !utils/idbhdfs/hdfs-12/libhdfs.so
 !utils/idbhdfs/hdfs-20/libhdfs.so
 !utils/idbhdfs/jvm/jdk1.6.0_31/libjvm.so
+
+# Build directories and dependency files
+.deps/
+.libs/
+*.lo
+*.la
+*.lai
+*.o
+*.obj
+*.d
+*.dep
+*.Plo
+*.Po
+
+# Autotools generated files
+Makefile
+Makefile.in
+aclocal.m4
+autom4te.cache/
+compile
+config.guess
+config.h
+config.h.in
+config.log
+config.status
+config.sub
+configure
+depcomp
+install-sh
+libtool
+ltmain.sh
+missing
+stamp-h1
+.dirstamp
+
+# Local temporary files
+status.txt
+*.swp
+*.swo
+*~

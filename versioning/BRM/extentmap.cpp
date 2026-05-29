@@ -38,7 +38,7 @@
 #include <boost/scoped_ptr.hpp>
 #include <boost/thread.hpp>
 #ifndef _MSC_VER
-#include <tr1/unordered_set>
+#include <unordered_set>
 #else
 #include <unordered_set>
 #endif
@@ -1434,7 +1434,7 @@ void ExtentMap::save(const string& filename)
 /* always returns holding the EM lock, and with the EM seg mapped */
 void ExtentMap::grabEMEntryTable(OPS op)
 {
-	mutex::scoped_lock lk(mutex);
+	boost::mutex::scoped_lock lk(mutex);
 
 	if (op == READ)
 		fEMShminfo = fMST.getTable_read(MasterSegmentTable::EMTable);
@@ -1480,7 +1480,7 @@ void ExtentMap::grabEMEntryTable(OPS op)
 /* always returns holding the FL lock */
 void ExtentMap::grabFreeList(OPS op)
 {
-	mutex::scoped_lock lk(mutex, defer_lock);
+	boost::mutex::scoped_lock lk(mutex, boost::defer_lock);
 
 	if (op == READ) {
 		fFLShminfo = fMST.getTable_read(MasterSegmentTable::EMFreeList);
@@ -2107,7 +2107,7 @@ LBID_t ExtentMap::_createColumnExtent_DBroot(uint32_t size, int OID,
 
 	// Variables that track list of segfiles in target (HWM) DBRoot & partition.
 	// Map segment number to the highest fbo extent in each file
-	typedef tr1::unordered_map<uint16_t,uint32_t> TargetDbRootSegsMap;
+	typedef std::unordered_map<uint16_t,uint32_t> TargetDbRootSegsMap;
 	typedef TargetDbRootSegsMap::iterator          TargetDbRootSegsMapIter;
 	typedef TargetDbRootSegsMap::const_iterator    TargetDbRootSegsMapConstIter;
 	TargetDbRootSegsMap targetDbRootSegs;
@@ -3158,8 +3158,8 @@ void ExtentMap::rollbackDictStoreExtents_DBroot ( int oid,
 		bDeleteAll = true;
 
 	// segToHwmMap maps segment file number to corresponding pair<hwm,fboLo>
-	tr1::unordered_map<uint16_t, pair<uint32_t,uint32_t> > segToHwmMap;
-	tr1::unordered_map<uint16_t, pair<uint32_t,uint32_t> >::const_iterator
+	std::unordered_map<uint16_t, pair<uint32_t,uint32_t> > segToHwmMap;
+	std::unordered_map<uint16_t, pair<uint32_t,uint32_t> >::const_iterator
 		segToHwmMapIter;
 
 	grabEMEntryTable(WRITE);
@@ -3797,7 +3797,7 @@ void ExtentMap::getDbRootHWMInfo(int OID, uint16_t pmNumber,
 
 	// Determine List of DBRoots for specified PM, and construct map of
 	// EmDbRootHWMInfo objects.
-	tr1::unordered_map<uint16_t, EmDbRootHWMInfo> emDbRootMap;
+	std::unordered_map<uint16_t, EmDbRootHWMInfo> emDbRootMap;
 	vector<int> dbRootList;
 	getPmDbRoots( pmNumber, dbRootList );
 	if ( dbRootList.size() >0 )
@@ -3820,7 +3820,7 @@ void ExtentMap::getDbRootHWMInfo(int OID, uint16_t pmNumber,
 	}
 
 	grabEMEntryTable(READ);
-	tr1::unordered_map<uint16_t, EmDbRootHWMInfo>::iterator emIter;
+	std::unordered_map<uint16_t, EmDbRootHWMInfo>::iterator emIter;
 
 	// Searching the array in reverse order should be faster since the last
 	// extent is usually at the bottom.  We still have to search the entire
@@ -3863,7 +3863,7 @@ void ExtentMap::getDbRootHWMInfo(int OID, uint16_t pmNumber,
 
 	releaseEMEntryTable(READ);
 
-	for (tr1::unordered_map<uint16_t, EmDbRootHWMInfo>::iterator iter=
+	for (std::unordered_map<uint16_t, EmDbRootHWMInfo>::iterator iter=
 		emDbRootMap.begin(); iter != emDbRootMap.end(); ++iter)
 	{
 		EmDbRootHWMInfo& emDbRoot = iter->second;
@@ -3901,7 +3901,7 @@ void ExtentMap::getDbRootHWMInfo(int OID, uint16_t pmNumber,
 	}
 
 	// Copy internal map to the output vector argument
-	for (tr1::unordered_map<uint16_t, EmDbRootHWMInfo>::iterator iter=
+	for (std::unordered_map<uint16_t, EmDbRootHWMInfo>::iterator iter=
 		emDbRootMap.begin(); iter != emDbRootMap.end(); ++iter)
 	{
 		emDbRootHwmInfos.push_back( iter->second );
@@ -4162,8 +4162,8 @@ public:
 
 void ExtentMap::bulkUpdateDBRoot(const vector<BulkUpdateDBRootArg> &args)
 {
-	tr1::unordered_set<BulkUpdateDBRootArg, BUHasher, BUEqual> sArgs;
-	tr1::unordered_set<BulkUpdateDBRootArg, BUHasher, BUEqual>::iterator sit;
+	std::unordered_set<BulkUpdateDBRootArg, BUHasher, BUEqual> sArgs;
+	std::unordered_set<BulkUpdateDBRootArg, BUHasher, BUEqual>::iterator sit;
 	BulkUpdateDBRootArg key;
 	int emEntries;
 

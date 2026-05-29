@@ -35,8 +35,8 @@
 #include <unordered_map>
 typedef int pthread_t;
 #else
-#include <tr1/unordered_map>
-#include <tr1/unordered_set>
+#include <unordered_map>
+#include <unordered_set>
 #include <pthread.h>
 #endif
 #include <cerrno>
@@ -104,7 +104,7 @@ using namespace threadpool;
 #  define O_NOATIME 0
 #endif
 
-typedef tr1::unordered_set<BRM::OID_t> USOID;
+typedef std::unordered_set<BRM::OID_t> USOID;
 
 // make global for blockcache
 //
@@ -166,8 +166,8 @@ struct preFetchCond {
 };
 
 typedef preFetchCond preFetchBlock_t;
-typedef std::tr1::unordered_map<uint64_t, preFetchBlock_t*> pfBlockMap_t;
-typedef std::tr1::unordered_map<uint64_t, preFetchBlock_t*>::iterator pfBlockMapIter_t;
+typedef std::std::unordered_map<uint64_t, preFetchBlock_t*> pfBlockMap_t;
+typedef std::std::unordered_map<uint64_t, preFetchBlock_t*>::iterator pfBlockMapIter_t;
 
 pfBlockMap_t pfBlockMap;
 boost::mutex pfbMutex; // = PTHREAD_MUTEX_INITIALIZER;
@@ -910,7 +910,7 @@ void loadBlockAsync(uint64_t lbid,
 		return;
 	(void)atomicops::atomicInc(&asyncCounter);
 
-	mutex::scoped_lock sl(*m);
+	boost::mutex::scoped_lock sl(*m);
 	try {
 		boost::thread thd(AsynchLoader(lbid, c, txn, compType, cCount, rCount,
 									   LBIDTrace, sessionID, m, busyLoaders, vssCache));
@@ -1017,7 +1017,7 @@ DictScanJob::~DictScanJob()
 
 void DictScanJob::write(const ByteStream& bs)
 {
-	mutex::scoped_lock lk(*fWriteLock);
+	boost::mutex::scoped_lock lk(*fWriteLock);
 	fIos->write(bs);
 }
 
@@ -1058,7 +1058,7 @@ int DictScanJob::operator()()
 
 		/* Grab the equality filter if one is specified */
 		if (cmd->flags & HAS_EQ_FILTER) {
-			mutex::scoped_lock sl(eqFilterMutex);
+			boost::mutex::scoped_lock sl(eqFilterMutex);
 			map<uint32_t, boost::shared_ptr<DictEqualityFilter> >::iterator it;
 			it = dictEqualityFilters.find(uniqueId);
 			if (it != dictEqualityFilters.end())
@@ -1192,7 +1192,7 @@ struct BPPHandler
 
 		bs.advance(sizeof(ISMPacketHeader));
 		bs >> key;
-		mutex::scoped_lock scoped(bppLock);
+		boost::mutex::scoped_lock scoped(bppLock);
 		it = bppMap.find(key);
 		if (it != bppMap.end()) {
 			it->second->abort();
@@ -1265,7 +1265,7 @@ struct BPPHandler
 			}
 		}
 		key = bpp->getUniqueID();
-		mutex::scoped_lock scoped(bppLock);
+		boost::mutex::scoped_lock scoped(bppLock);
 		bool newInsert;
 		newInsert = bppMap.insert(pair<uint32_t, SBPPV>(key, bppv)).second;
 		//cout << "creating BPP # " << key << endl;
@@ -1290,7 +1290,7 @@ struct BPPHandler
 		*/
 		SBPPV ret;
 
-		mutex::scoped_lock scoped(bppLock);
+		boost::mutex::scoped_lock scoped(bppLock);
 		it = bppMap.find(uniqueID);
 		if (it != bppMap.end())
 			return it->second;
@@ -1328,7 +1328,7 @@ struct BPPHandler
 		uniqueID = *((const uint32_t *) &buf[sizeof(ISMPacketHeader) + 2*sizeof(uint32_t)]);
 		bppv = grabBPPs(uniqueID);
 		if (bppv) {
-			mutex::scoped_lock lk(djLock);
+			boost::mutex::scoped_lock lk(djLock);
 			bppv->get()[0]->addToJoiner(bs);
 			return 0;
 		}
@@ -1362,7 +1362,7 @@ struct BPPHandler
 				return -1;
 		}
 
-		mutex::scoped_lock lk(djLock);
+		boost::mutex::scoped_lock lk(djLock);
 		for (i = 0; i < bppv->get().size(); i++) {
 			err = bppv->get()[i]->endOfJoiner();
 			if (err == -1) {
@@ -1392,8 +1392,8 @@ struct BPPHandler
 		bs >> stepID;
 		bs >> uniqueID;
 
-		mutex::scoped_lock lk(djLock);
-		mutex::scoped_lock scoped(bppLock);
+		boost::mutex::scoped_lock lk(djLock);
+		boost::mutex::scoped_lock scoped(bppLock);
 
 		it = bppMap.find(uniqueID);
 		if (it != bppMap.end()) {
@@ -1507,7 +1507,7 @@ private:
 			filter->insert(str);
 		}
 
-		mutex::scoped_lock sl(eqFilterMutex);
+		boost::mutex::scoped_lock sl(eqFilterMutex);
 		dictEqualityFilters[uniqueID] = filter;
 	}
 };
@@ -1528,7 +1528,7 @@ public:
 		bs->advance(sizeof(ISMPacketHeader));
 		*bs >> uniqueID;
 
-		mutex::scoped_lock sl(eqFilterMutex);
+		boost::mutex::scoped_lock sl(eqFilterMutex);
 		it = dictEqualityFilters.find(uniqueID);
 		if (it != dictEqualityFilters.end()) {
 			dictEqualityFilters.erase(it);

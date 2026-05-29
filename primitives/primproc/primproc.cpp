@@ -31,7 +31,7 @@
 #include <sys/time.h>
 #ifndef _MSC_VER
 #include <sys/resource.h>
-#include <tr1/unordered_set>
+#include <unordered_set>
 #else
 #include <unordered_set>
 #endif

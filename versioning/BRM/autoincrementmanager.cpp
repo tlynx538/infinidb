@@ -44,7 +44,7 @@ AutoincrementManager::~AutoincrementManager()
 void AutoincrementManager::startSequence(uint32_t oid, uint64_t firstNum, uint32_t colWidth,
                                          execplan::CalpontSystemCatalog::ColDataType colDataType)
 {
-	mutex::scoped_lock lk(lock);
+	boost::mutex::scoped_lock lk(lock);
 	map<uint64_t, sequence>::iterator it;
 	sequence s;
 
@@ -66,7 +66,7 @@ void AutoincrementManager::startSequence(uint32_t oid, uint64_t firstNum, uint32
 
 bool AutoincrementManager::getAIRange(uint32_t oid, uint64_t count, uint64_t *firstNum)
 {
-	mutex::scoped_lock lk(lock);
+	boost::mutex::scoped_lock lk(lock);
 	map<uint64_t, sequence>::iterator it;
 
 	it = sequences.find(oid);
@@ -84,7 +84,7 @@ bool AutoincrementManager::getAIRange(uint32_t oid, uint64_t count, uint64_t *fi
 
 void AutoincrementManager::resetSequence(uint32_t oid, uint64_t value)
 {
-	mutex::scoped_lock lk(lock);
+	boost::mutex::scoped_lock lk(lock);
 	map<uint64_t, sequence>::iterator it;
 
 	it = sequences.find(oid);
@@ -95,7 +95,7 @@ void AutoincrementManager::resetSequence(uint32_t oid, uint64_t value)
 
 void AutoincrementManager::getLock(uint32_t oid)
 {
-	mutex::scoped_lock lk(lock);
+	boost::mutex::scoped_lock lk(lock);
 	map<uint64_t, sequence>::iterator it;
 	ptime stealTime = microsec_clock::local_time() + seconds(lockTime);
 
@@ -116,7 +116,7 @@ void AutoincrementManager::getLock(uint32_t oid)
 
 void AutoincrementManager::releaseLock(uint32_t oid)
 {
-	mutex::scoped_lock lk(lock);
+	boost::mutex::scoped_lock lk(lock);
 	map<uint64_t, sequence>::iterator it;
 
 	it = sequences.find(oid);
@@ -129,7 +129,7 @@ void AutoincrementManager::releaseLock(uint32_t oid)
 
 void AutoincrementManager::deleteSequence(uint32_t oid)
 {
-	mutex::scoped_lock lk(lock);
+	boost::mutex::scoped_lock lk(lock);
 	map<uint64_t, sequence>::iterator it;
 
 	it = sequences.find(oid);

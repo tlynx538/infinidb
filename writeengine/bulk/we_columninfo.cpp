@@ -1038,7 +1038,7 @@ int ColumnInfo::expandAbbrevExtent( bool bRetainFilePos )
 {
     if (fLoadingAbbreviatedExtent)
     {
-        off64_t oldOffset = 0;
+        off_t oldOffset = 0;
         if (bRetainFilePos)
         {
             oldOffset = curCol.dataFile.pFile->tell();

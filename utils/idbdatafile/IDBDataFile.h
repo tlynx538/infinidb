@@ -121,7 +121,7 @@ public:
 	 * or fseek followed by read for C-library FILE*.  Return value
 	 * is the number of bytes read.
 	 */
-	virtual ssize_t pread(void *ptr, off64_t offset, size_t count) = 0;
+	virtual ssize_t pread(void *ptr, off_t offset, size_t count) = 0;
 
 	/**
 	 * This is a read method similar to kernel style read or C library
@@ -145,7 +145,7 @@ public:
 	 * operation - ex. HDFS will not support it for files opened for writing
 	 * Returns 0 on success, -1 on error
 	 */
-	virtual int seek(off64_t offset, int whence) = 0;
+	virtual int seek(off_t offset, int whence) = 0;
 
 	/**
 	 * The truncate() method is equivalent to the ftruncate method.  Note
@@ -153,7 +153,7 @@ public:
 	 * or write or append do not, but HDFS files opened for modification do.
 	 * Returns 0 on success, -1 on error.
 	 */
-	virtual int truncate(off64_t length) = 0;
+	virtual int truncate(off_t length) = 0;
 
 	/**
 	 * The size() method returns the size of the file in a manner consistent
@@ -163,14 +163,14 @@ public:
 	 * external view of size may differ (ex. if writing buffered i/o before
 	 * a flush/sync or if writing an open HDFS file).  Returns -1 on error.
 	 */
-	virtual off64_t size() = 0;
+	virtual off_t size() = 0;
 
 	/**
 	 * The tell() call returns the current offset in the file.  This is
 	 * similar to lseek with 0 offset in the standard library and ftell
 	 * for buffered FILE *s.
 	 */
-	virtual off64_t tell() = 0;
+	virtual off_t tell() = 0;
 
 	/**
 	 * The flush() method instructs the file to write any buffered contents

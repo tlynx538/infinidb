@@ -34,14 +34,14 @@ using namespace boost;
 namespace startup
 {
 /* static */
-mutex StartUp::fInstallDirLock;
+boost::mutex StartUp::fInstallDirLock;
 /* static */
 string* StartUp::fInstallDirp=0;
 
 /* static */
 const string StartUp::installDir()
 {
-	mutex::scoped_lock lk(fInstallDirLock);
+	boost::mutex::scoped_lock lk(fInstallDirLock);
 
 	if (fInstallDirp)
 		return *fInstallDirp;

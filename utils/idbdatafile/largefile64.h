@@ -23,8 +23,8 @@
 #endif
 
 #ifdef _MSC_VER
-#ifndef off64_t
-#define off64_t __int64
+#ifndef off_t
+#define off_t __int64
 #endif
 #define fseek64 _fseeki64
 #define lseek64 _lseeki64
@@ -34,7 +34,7 @@
 #endif
 
 #ifdef __FreeBSD__
-typedef int64_t off64_t;
+typedef int64_t off_t;
 #  ifndef O_LARGEFILE
 #    define O_LARGEFILE 0
 #  endif

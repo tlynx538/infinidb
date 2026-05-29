@@ -19,7 +19,11 @@
 #include <boost/thread/future.hpp>
 
 #ifdef __GLIBC__
+#ifdef __linux__
+#ifdef __linux__
 #include <sys/sysinfo.h>
+#endif
+#endif
 #elif defined(__APPLE__) || defined(__FreeBSD__)
 #include <sys/types.h>
 #include <sys/sysctl.h>
@@ -452,7 +456,7 @@ namespace boost
                 //  an absolute time.
                 nanosleep(&ts, 0);
   #   else
-                mutex mx;
+                boost::mutex mx;
                 unique_lock<mutex> lock(mx);
                 condition_variable cond;
                 cond.do_wait_for(lock, ts);
@@ -487,7 +491,7 @@ namespace boost
                   timespec d = boost::detail::timespec_minus(ts, now);
                   nanosleep(&d, 0);
   #   else
-                  mutex mx;
+                  boost::mutex mx;
                   unique_lock<mutex> lock(mx);
                   condition_variable cond;
                   cond.do_wait_until(lock, ts);

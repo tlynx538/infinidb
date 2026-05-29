@@ -114,7 +114,7 @@ public:
 	 * please see IDBFileSystem.h.
 	 */
 	static int mkdir(const char *pathname);
-	static off64_t size(const char* path);
+	static off_t size(const char* path);
 	static int remove(const char *pathname);
 	static int rename(const char *oldpath, const char *newpath);
 	static bool exists(const char* pathname);
@@ -170,7 +170,7 @@ int IDBPolicy::mkdir(const char *pathname)
 }
 
 inline
-off64_t IDBPolicy::size(const char* path)
+off_t IDBPolicy::size(const char* path)
 {
 	return IDBPolicy::getFs( path ).size( path );
 }

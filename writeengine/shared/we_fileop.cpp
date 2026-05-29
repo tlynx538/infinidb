@@ -1309,7 +1309,7 @@ int FileOp::fillCompColumnExtentEmptyChunks(OID oid,
             getLogger()->logMsg( oss.str(), MSGLVL_INFO2 );
         }
 
-        off64_t   endHdrsOffset = pFile->tell();
+        off_t   endHdrsOffset = pFile->tell();
         rc = expandAbbrevColumnExtent( pFile, dbRoot, emptyVal, colWidth );
         if (rc != NO_ERROR)
         {
@@ -1367,7 +1367,7 @@ int FileOp::fillCompColumnExtentEmptyChunks(OID oid,
         std::endl << std::endl;
 #endif
 
-    off64_t   endOffset = 0;
+    off_t   endOffset = 0;
 
     // Fill in or add necessary remaining empty chunks
     if (numChunksToFill > 0)
@@ -1409,7 +1409,7 @@ int FileOp::fillCompColumnExtentEmptyChunks(OID oid,
 
             // Position file to write empty chunks; default to end of headers
             // in case there are no chunks listed in the header
-            off64_t   startOffset = pFile->tell();
+            off_t   startOffset = pFile->tell();
             if (chunkPtrs.size() > 0)
             {
                 startOffset = chunkPtrs[chunkPtrs.size()-1].first +

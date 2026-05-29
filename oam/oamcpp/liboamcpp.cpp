@@ -26,11 +26,24 @@
 #include <boost/progress.hpp>
 #include <boost/tokenizer.hpp>
 #include <boost/algorithm/string.hpp>
-#if defined(__linux__)
+#if defined(__APPLE__)
+#include <netdb.h>      // for gethostbyname, hostent
+#include <arpa/inet.h>  // for inet_aton
+#include <sys/param.h>  // for statfs
+#include <sys/mount.h>  // for statfs on macOS
+#include <sys/socket.h>
+#include <netinet/in.h>
+#include <arpa/inet.h>
+#include <sys/types.h>
+#include <sys/wait.h>
+#elif defined(__linux__)
 #include <sys/statfs.h>
 #include <sys/socket.h>
 #include <netinet/in.h>
 #include <arpa/inet.h>
+#include <netdb.h>
+#include <sys/types.h>
+#include <sys/wait.h>
 #elif defined (_MSC_VER)
 #elif defined (__FreeBSD__)
 #include <sys/socket.h>

@@ -234,10 +234,10 @@ bool LBIDList::GetMinMax(int64_t& min, int64_t& max, int64_t& seq, int64_t lbid,
 }
 
 bool LBIDList::GetMinMax(int64_t *min, int64_t *max, int64_t *seq,
-	int64_t lbid, const tr1::unordered_map<int64_t, BRM::EMEntry> &entries,
+	int64_t lbid, const std::unordered_map<int64_t, BRM::EMEntry> &entries,
     execplan::CalpontSystemCatalog::ColDataType colDataType)
 {
-	tr1::unordered_map<int64_t, BRM::EMEntry>::const_iterator it = entries.find(lbid);
+	std::unordered_map<int64_t, BRM::EMEntry>::const_iterator it = entries.find(lbid);
 
 	if (it == entries.end())
 		return false;

@@ -30,7 +30,7 @@
 #if __GNUC__ == 4 && __GNUC_MINOR__ < 2
 #include <ext/hash_map>
 #else
-#include <tr1/unordered_map>
+#include <unordered_map>
 #endif
 #endif
 #include <map>
@@ -73,7 +73,7 @@ struct eqCacheKey
 #if __GNUC__ == 4 && __GNUC_MINOR__ < 2
 typedef __gnu_cxx::hash_map<CacheKey, BlockBuffer*, hashCacheKey<CacheKey>, eqCacheKey> CacheMap; 
 #else
-typedef std::tr1::unordered_map<CacheKey, BlockBuffer*, hashCacheKey<CacheKey>, eqCacheKey> CacheMap; 
+typedef std::unordered_map<CacheKey, BlockBuffer*, hashCacheKey<CacheKey>, eqCacheKey> CacheMap; 
 #endif
 //typedef __gnu_cxx::hash_map<CacheKey, BlockBuffer*> CacheMap; 
 typedef CacheMap::iterator          CacheMapIt;

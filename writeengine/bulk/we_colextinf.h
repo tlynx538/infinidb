@@ -34,7 +34,7 @@
 #ifdef _MSC_VER
 #include <unordered_map>
 #else
-#include <tr1/unordered_map>
+#include <unordered_map>
 #endif
 #include <boost/thread/mutex.hpp>
 
@@ -196,7 +196,7 @@ private:
                                           // are awaiting an LBID assignment.
 
     // unordered map where we collect the min/max values per extent
-    std::tr1::unordered_map<RID,ColExtInfEntry,uint64Hasher> fMap;
+    std::unordered_map<RID,ColExtInfEntry,uint64Hasher> fMap;
 
     // disable copy constructor and assignment operator
     ColExtInf(const ColExtInf&);

@@ -299,7 +299,7 @@ int  Dctnry::expandDctnryExtent()
 {
     RETURN_ON_NULL( m_dFile, ERR_FILE_SEEK );
 
-    off64_t oldOffset = m_dFile->tell();
+    off_t oldOffset = m_dFile->tell();
 
     RETURN_ON_ERROR( setFileOffset(m_dFile, 0, SEEK_END) );
 

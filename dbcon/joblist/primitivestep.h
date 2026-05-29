@@ -35,7 +35,7 @@
 #include <stdexcept>
 #include <sstream>
 #ifndef _MSC_VER
-#include <tr1/memory>
+#include <memory>
 #else
 #include <memory>
 #endif
@@ -1082,7 +1082,7 @@ private:
 	uint32_t recvWaiting;
 	uint32_t recvExited;
 	uint64_t ridsReturned;
-	std::map<execplan::CalpontSystemCatalog::OID, std::tr1::unordered_map<int64_t, struct BRM::EMEntry> > extentsMap;
+	std::map<execplan::CalpontSystemCatalog::OID, std::unordered_map<int64_t, struct BRM::EMEntry> > extentsMap;
 	std::vector<BRM::EMEntry> scannedExtents;
 	OIDVector projectOids;
 	uint32_t extentSize, divShift, rpbShift, numExtents, modMask;

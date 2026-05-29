@@ -416,7 +416,7 @@ void WESplitterApp::processMessages()
 			if(aNoSec<10) aNoSec++;		//progressively go up to 10Sec interval
 			aBs.restart();
 			aBs << (ByteStream::byte) WE_CLT_SRV_KEEPALIVE;
-			mutex::scoped_lock aLock(fDh.fSendMutex);
+			boost::mutex::scoped_lock aLock(fDh.fSendMutex);
 			fDh.send2Pm(aBs);
 			aLock.unlock();
             //fDh.sendHeartbeats();

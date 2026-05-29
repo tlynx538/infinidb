@@ -291,7 +291,7 @@ protected:
         bool useTmpSuffix, int ln) const;
 
     // @brief set offset in a compressed DB file from beginning.
-    int setFileOffset(IDBDataFile* pFile, const std::string& fileName, off64_t offset, int ln) const;
+    int setFileOffset(IDBDataFile* pFile, const std::string& fileName, off_t offset, int ln) const;
 
     // @brief read from a compressed DB file.
     int readFile(IDBDataFile* pFile, const std::string& fileName, void* buf, size_t size, int ln) const;

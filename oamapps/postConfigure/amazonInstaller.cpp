@@ -40,7 +40,9 @@
 #include <stdio.h>
 #include <ctype.h>
 #include <netdb.h>
+#ifdef __linux__
 #include <sys/sysinfo.h>
+#endif
 
 #include <readline/readline.h>
 #include <readline/history.h>

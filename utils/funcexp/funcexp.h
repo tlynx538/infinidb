@@ -30,7 +30,7 @@
 #ifdef _MSC_VER
 #include <unordered_map>
 #else
-#include <tr1/unordered_map>
+#include <unordered_map>
 #endif
 #include <boost/thread/mutex.hpp>
 
@@ -48,7 +48,7 @@ namespace funcexp
 {
 	class Func;
 	
-	typedef std::tr1::unordered_map<std::string, Func*> FuncMap;
+	typedef std::unordered_map<std::string, Func*> FuncMap;
 	
 /** @brief FuncExp is a component for evaluate function and expression filters
   */

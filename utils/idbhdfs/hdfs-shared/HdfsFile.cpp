@@ -102,7 +102,7 @@ int HdfsFile::reopen()
 	return (m_file != NULL ? 0 : -1);
 }
 
-ssize_t HdfsFile::real_pread(void *ptr, off64_t offset, size_t count)
+ssize_t HdfsFile::real_pread(void *ptr, off_t offset, size_t count)
 {
 	int savedErrno = -1;
 	size_t progress = 0;
@@ -144,7 +144,7 @@ ssize_t HdfsFile::real_pread(void *ptr, off64_t offset, size_t count)
 	return progress;
 }
 
-ssize_t HdfsFile::pread(void *ptr, off64_t offset, size_t count)
+ssize_t HdfsFile::pread(void *ptr, off_t offset, size_t count)
 {
 	boost::mutex::scoped_lock lock(m_mutex);
 	return real_pread(ptr, offset, count);
@@ -213,7 +213,7 @@ ssize_t HdfsFile::write(const void *ptr, size_t count)
 	return progress;
 }
 
-int HdfsFile::seek(off64_t offset, int whence)
+int HdfsFile::seek(off_t offset, int whence)
 {
 	boost::mutex::scoped_lock lock(m_mutex);
 	int savedErrno;
@@ -235,7 +235,7 @@ int HdfsFile::seek(off64_t offset, int whence)
 	return ret;
 }
 
-int HdfsFile::truncate(off64_t length)
+int HdfsFile::truncate(off_t length)
 {
 	// no truncate operation in HDFS
 	if( IDBLogger::isEnabled() )
@@ -244,9 +244,9 @@ int HdfsFile::truncate(off64_t length)
 	return -1;
 }
 
-off64_t HdfsFile::size()
+off_t HdfsFile::size()
 {
-	off64_t ret = 0;
+	off_t ret = 0;
 	int savedErrno;
 
 	if( ( m_flags & O_RDONLY ) != 0 )
@@ -273,7 +273,7 @@ off64_t HdfsFile::size()
 	return ret;
 }
 
-off64_t HdfsFile::tell()
+off_t HdfsFile::tell()
 {
 	return hdfsTell(m_fs, m_file);
 }

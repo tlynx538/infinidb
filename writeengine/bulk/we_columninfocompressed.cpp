@@ -285,7 +285,7 @@ int ColumnInfoCompressed::truncateDctnryStore(
         //if (colOp->getFileName(dctnryOid,dctnryFileName,
         //    root, pNum, sNum) == NO_ERROR)
         //{
-        //    off64_t dctnryFileSize = idbdatafile::IDBFileSystem::getFs(
+        //    off_t dctnryFileSize = idbdatafile::IDBFileSystem::getFs(
         //        IDBDataFile::HDFS).size(dctnryFileName);
         //    if (dctnryFileSize != -1)
         //    {

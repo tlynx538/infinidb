@@ -101,7 +101,7 @@ void FileBufferMgr::setReportingFrequency(const uint32_t d)
 
 void FileBufferMgr::flushCache()
 {
-	mutex::scoped_lock lk(fWLock);
+	boost::mutex::scoped_lock lk(fWLock);
 	{
 		filebuffer_uset_t sEmpty;
 		filebuffer_list_t lEmpty;
@@ -124,7 +124,7 @@ void FileBufferMgr::flushCache()
 void FileBufferMgr::flushOne(const BRM::LBID_t lbid, const BRM::VER_t ver)
 {
 	//similar in function to depleteCache()
-	mutex::scoped_lock lk(fWLock);
+	boost::mutex::scoped_lock lk(fWLock);
 
 	filebuffer_uset_iter_t iter = fbSet.find(HashObject_t(lbid, ver, 0));
 	if (iter != fbSet.end())
@@ -144,7 +144,7 @@ void FileBufferMgr::flushOne(const BRM::LBID_t lbid, const BRM::VER_t ver)
 
 void FileBufferMgr::flushMany(const LbidAtVer* laVptr, uint32_t cnt)
 {
-	mutex::scoped_lock lk(fWLock);
+	boost::mutex::scoped_lock lk(fWLock);
 
 	BRM::LBID_t lbid;
 	BRM::VER_t ver;
@@ -173,10 +173,10 @@ void FileBufferMgr::flushMany(const LbidAtVer* laVptr, uint32_t cnt)
 void FileBufferMgr::flushManyAllversion(const LBID_t* laVptr, uint32_t cnt)
 {
 	filebuffer_uset_t::iterator it, tmpIt;
-	tr1::unordered_set<LBID_t> uniquer;
-	tr1::unordered_set<LBID_t>::iterator uit;
+	std::unordered_set<LBID_t> uniquer;
+	std::unordered_set<LBID_t>::iterator uit;
 
-	mutex::scoped_lock lk(fWLock);
+	boost::mutex::scoped_lock lk(fWLock);
 
 	if (fCacheSize == 0 || cnt == 0)
 		return;
@@ -207,7 +207,7 @@ void FileBufferMgr::flushOIDs(const uint32_t *oids, uint32_t count)
 	int err;
 	uint32_t currentExtent;
 	LBID_t currentLBID;
-	typedef tr1::unordered_multimap<LBID_t, filebuffer_uset_t::iterator> byLBID_t;
+	typedef std::unordered_multimap<LBID_t, filebuffer_uset_t::iterator> byLBID_t;
 	byLBID_t byLBID;
 	pair<byLBID_t::iterator, byLBID_t::iterator> itList;
 	filebuffer_uset_t::iterator it;
@@ -215,7 +215,7 @@ void FileBufferMgr::flushOIDs(const uint32_t *oids, uint32_t count)
 	// If there are more than this # of extents to drop, the whole cache will be cleared
 	const uint32_t clearThreshold = 50000;
 
-	mutex::scoped_lock lk(fWLock);
+	boost::mutex::scoped_lock lk(fWLock);
 	
 	if (fCacheSize == 0 || count == 0)
 		return;
@@ -260,13 +260,13 @@ void FileBufferMgr::flushPartition(const vector<OID_t> &oids, const set<BRM::Log
 	int err;
 	uint32_t currentExtent;
 	LBID_t currentLBID;
-	typedef tr1::unordered_multimap<LBID_t, filebuffer_uset_t::iterator> byLBID_t;
+	typedef std::unordered_multimap<LBID_t, filebuffer_uset_t::iterator> byLBID_t;
 	byLBID_t byLBID;
 	pair<byLBID_t::iterator, byLBID_t::iterator> itList;
 	filebuffer_uset_t::iterator it;
 	uint32_t count = oids.size();
 
-	mutex::scoped_lock lk(fWLock);
+	boost::mutex::scoped_lock lk(fWLock);
 
 	if (fCacheSize == 0 || oids.size() == 0 || partitions.size() == 0)
 		return;
@@ -316,7 +316,7 @@ bool FileBufferMgr::exists(const BRM::LBID_t& lbid, const BRM::VER_t& ver) const
 
 FileBuffer* FileBufferMgr::findPtr(const HashObject_t& keyFb)
 {
-	mutex::scoped_lock lk(fWLock);
+	boost::mutex::scoped_lock lk(fWLock);
 
 	filebuffer_uset_iter_t it = fbSet.find(keyFb);
 	if (fbSet.end()!=it)
@@ -334,7 +334,7 @@ bool FileBufferMgr::find(const HashObject_t& keyFb, FileBuffer& fb)
 {
 	bool ret = false;
 
-	mutex::scoped_lock lk(fWLock);
+	boost::mutex::scoped_lock lk(fWLock);
 
 	filebuffer_uset_iter_t it = fbSet.find(keyFb);
 	if (fbSet.end()!=it)
@@ -357,7 +357,7 @@ bool FileBufferMgr::find(const HashObject_t& keyFb, void* bufferPtr)
 #else
 		gPMStatsPtr->markEvent(keyFb.lbid, pthread_self(), gSession, 'L');
 #endif
-	mutex::scoped_lock lk(fWLock);
+	boost::mutex::scoped_lock lk(fWLock);
 
 	if (gPMProfOn && gPMStatsPtr)
 #ifdef _MSC_VER
@@ -404,7 +404,7 @@ uint32_t FileBufferMgr::bulkFind(const BRM::LBID_t *lbids, const BRM::VER_t *ver
 		}
 	}
 	
-	mutex::scoped_lock lk(fWLock);
+	boost::mutex::scoped_lock lk(fWLock);
 
 	if (gPMProfOn && gPMStatsPtr) {
 		for (i = 0; i < count; i++) {
@@ -451,7 +451,7 @@ uint32_t FileBufferMgr::bulkFind(const BRM::LBID_t *lbids, const BRM::VER_t *ver
 bool FileBufferMgr::exists(const HashObject_t& fb) const
 {
 	bool find_bool=false;
-	mutex::scoped_lock lk(fWLock);
+	boost::mutex::scoped_lock lk(fWLock);
 
 	filebuffer_uset_iter_t it = fbSet.find(fb);
 	if (it != fbSet.end())
@@ -480,7 +480,7 @@ int FileBufferMgr::insert(const BRM::LBID_t lbid, const BRM::VER_t ver, const ui
 		gPMStatsPtr->markEvent(lbid, pthread_self(), gSession, 'I');
 #endif
 
-	mutex::scoped_lock lk(fWLock);
+	boost::mutex::scoped_lock lk(fWLock);
 
 	HashObject_t fbIndex(lbid, ver, 0);
 	filebuffer_pair_t pr = fbSet.insert(fbIndex);
@@ -668,7 +668,7 @@ int FileBufferMgr::bulkInsert(const vector<CacheInsert_t> &ops)
 	int32_t pi;
 	int ret = 0;
 
-	mutex::scoped_lock lk(fWLock);
+	boost::mutex::scoped_lock lk(fWLock);
 
 	for (i = 0; i < ops.size(); i++) {
 		const CacheInsert_t &op = ops[i];

@@ -53,13 +53,13 @@ public:
 	HdfsRdwrMemBuffer(const char* fname, const char* mode, unsigned opts, unsigned defsize);
 	/* virtual */ ~HdfsRdwrMemBuffer();
 
-	/* virtual */ ssize_t pread(void *ptr, off64_t offset, size_t count);
+	/* virtual */ ssize_t pread(void *ptr, off_t offset, size_t count);
 	/* virtual */ ssize_t read(void *ptr, size_t count);
 	/* virtual */ ssize_t write(const void *ptr, size_t count);
-	/* virtual */ int seek(off64_t offset, int whence);
-	/* virtual */ int truncate(off64_t length);
-	/* virtual */ off64_t size();
-	/* virtual */ off64_t tell();
+	/* virtual */ int seek(off_t offset, int whence);
+	/* virtual */ int truncate(off_t length);
+	/* virtual */ off_t size();
+	/* virtual */ off_t tell();
 	/* virtual */ int flush();
 	/* virtual */ time_t mtime();
 
@@ -69,7 +69,7 @@ public:
     // This is used by HdfsRdwrFileBuffer constructor to dump our buffer
     // contents to a file when we run out of memory
     const unsigned char* getbuffer() const {return m_buffer;}
-    off64_t getSize() {return m_size;} // TODO: remove after debug
+    off_t getSize() {return m_size;} // TODO: remove after debug
 protected:
 	/* virtual */ int close();
 
@@ -82,9 +82,9 @@ private:
 	int flushImpl();
 
 	uint8_t*  m_buffer;
-	off64_t   m_cur;
-	off64_t   m_last;
-	off64_t   m_size;
+	off_t   m_cur;
+	off_t   m_last;
+	off_t   m_size;
 	bool      m_dirty;
 	bool      m_new;
 	bool      m_noflush;

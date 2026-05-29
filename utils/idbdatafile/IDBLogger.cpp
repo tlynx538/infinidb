@@ -106,14 +106,14 @@ void IDBLogger::logRW(const char* op, const std::string& fname, const IDBDataFil
 	writeLog( logmsg.str() );
 }
 
-void IDBLogger::logSeek(const std::string& fname, const IDBDataFile* ptr, off64_t offset, int whence, int ret)
+void IDBLogger::logSeek(const std::string& fname, const IDBDataFile* ptr, off_t offset, int whence, int ret)
 {
 	ostringstream logmsg;
 	logmsg << fname << "," << ptr << ",seek," << offset << "," << whence << "," << ret;
 	writeLog( logmsg.str() );
 }
 
-void IDBLogger::logTruncate(const std::string& fname, const IDBDataFile* ptr, off64_t length, int ret)
+void IDBLogger::logTruncate(const std::string& fname, const IDBDataFile* ptr, off_t length, int ret)
 {
 	ostringstream logmsg;
 	logmsg << fname << "," << ptr << ",truncate," << length << ",," << ret;

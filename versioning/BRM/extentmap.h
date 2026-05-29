@@ -33,7 +33,7 @@
 #ifdef _MSC_VER
 #include <unordered_map>
 #else
-#include <tr1/unordered_map>
+#include <unordered_map>
 #endif
 //#define NDEBUG
 #include <cassert>
@@ -825,7 +825,7 @@ private:
 	MSTEntry* fFLShminfo;
 	const MasterSegmentTable fMST;
 	bool r_only;
-	typedef std::tr1::unordered_map<int,oam::DBRootConfigList*> PmDbRootMap_t;
+	typedef std::unordered_map<int,oam::DBRootConfigList*> PmDbRootMap_t;
 	PmDbRootMap_t fPmDbRootMap;
 	time_t fCacheTime; // timestamp associated with config cache
 

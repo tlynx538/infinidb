@@ -35,7 +35,7 @@
 #ifdef _MSC_VER
 #include <unordered_map>
 #else
-#include <tr1/unordered_map>
+#include <unordered_map>
 #endif
 
 namespace joblist
@@ -86,7 +86,7 @@ public:
                    execplan::CalpontSystemCatalog::ColDataType type);
 
 	bool GetMinMax(int64_t *min, int64_t *max, int64_t *seq, int64_t lbid,
-				   const std::tr1::unordered_map<int64_t, BRM::EMEntry> &entries,
+				   const std::unordered_map<int64_t, BRM::EMEntry> &entries,
                    execplan::CalpontSystemCatalog::ColDataType type);
 
 	void UpdateMinMax(int64_t min, int64_t max, int64_t lbid,

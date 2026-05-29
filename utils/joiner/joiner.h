@@ -24,7 +24,7 @@
 #ifdef _MSC_VER
 #include <unordered_map>
 #else
-#include <tr1/unordered_map>
+#include <unordered_map>
 #endif
 
 #include "simpleallocator.h"
@@ -74,9 +74,9 @@ struct MatchedET {
 
 class Joiner {
 	public:
-//		typedef std::tr1::unordered_multimap<uint64_t, uint64_t> hash_t;
-		typedef std::tr1::unordered_multimap<uint64_t, uint64_t,
-				std::tr1::hash<uint64_t>, std::equal_to<uint64_t>,
+//		typedef std::unordered_multimap<uint64_t, uint64_t> hash_t;
+		typedef std::unordered_multimap<uint64_t, uint64_t,
+				std::hash<uint64_t>, std::equal_to<uint64_t>,
 				utils::SimpleAllocator<std::pair<uint64_t const, uint64_t> > > hash_t;
 
 		typedef hash_t::iterator iterator;

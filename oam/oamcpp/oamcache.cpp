@@ -37,7 +37,7 @@ using namespace boost;
 namespace
 {
 	oam::OamCache *oamCache = 0;
-	mutex cacheLock;
+	boost::mutex cacheLock;
 }
 
 namespace oam
@@ -45,7 +45,7 @@ namespace oam
 
 OamCache * OamCache::makeOamCache()
 {
-	mutex::scoped_lock lk(cacheLock);
+	boost::unique_lock<boost::mutex> lk(cacheLock);
 	if (oamCache == 0)
 		oamCache = new OamCache();
 	return oamCache;
@@ -151,7 +151,7 @@ void OamCache::checkReload()
 
 OamCache::dbRootPMMap_t OamCache::getDBRootToPMMap()
 {
-	mutex::scoped_lock lk(cacheLock);
+	boost::unique_lock<boost::mutex> lk(cacheLock);
 
 	checkReload();
 	return dbRootPMMap;
@@ -159,7 +159,7 @@ OamCache::dbRootPMMap_t OamCache::getDBRootToPMMap()
 
 OamCache::dbRootPMMap_t OamCache::getDBRootToConnectionMap()
 {
-	mutex::scoped_lock lk(cacheLock);
+	boost::unique_lock<boost::mutex> lk(cacheLock);
 
 	checkReload();
 	return dbRootConnectionMap;
@@ -167,7 +167,7 @@ OamCache::dbRootPMMap_t OamCache::getDBRootToConnectionMap()
 
 OamCache::PMDbrootsMap_t OamCache::getPMToDbrootsMap()
 {
-	mutex::scoped_lock lk(cacheLock);
+	boost::unique_lock<boost::mutex> lk(cacheLock);
 
 	checkReload();
 	return pmDbrootsMap;
@@ -175,7 +175,7 @@ OamCache::PMDbrootsMap_t OamCache::getPMToDbrootsMap()
 
 uint32_t OamCache::getDBRootCount()
 {
-	mutex::scoped_lock lk(cacheLock);
+	boost::unique_lock<boost::mutex> lk(cacheLock);
 
 	checkReload();
 	return numDBRoots;
@@ -183,7 +183,7 @@ uint32_t OamCache::getDBRootCount()
 
 DBRootConfigList& OamCache::getDBRootNums()
 { 
-	mutex::scoped_lock lk(cacheLock);
+	boost::unique_lock<boost::mutex> lk(cacheLock);
 
 	checkReload();
 	return dbroots; 
@@ -191,7 +191,7 @@ DBRootConfigList& OamCache::getDBRootNums()
 
 std::vector<int>& OamCache::getModuleIds()
 {
-	mutex::scoped_lock lk(cacheLock);
+	boost::unique_lock<boost::mutex> lk(cacheLock);
 
 	checkReload();
 	return moduleIds; 
@@ -199,7 +199,7 @@ std::vector<int>& OamCache::getModuleIds()
 
 std::string OamCache::getOAMParentModuleName()
 {
-	mutex::scoped_lock lk(cacheLock);
+	boost::unique_lock<boost::mutex> lk(cacheLock);
 
 	checkReload();
 	return OAMParentModuleName; 
@@ -207,7 +207,7 @@ std::string OamCache::getOAMParentModuleName()
 
 int OamCache::getLocalPMId()
 {
-	mutex::scoped_lock lk(cacheLock);
+	boost::unique_lock<boost::mutex> lk(cacheLock);
 	// This comes from the file $INSTALL/local/module, not from the xml.
 	// Thus, it's not refreshed during checkReload().
 	if (mLocalPMId > 0)
@@ -245,7 +245,7 @@ int OamCache::getLocalPMId()
 
 string OamCache::getSystemName()
 {
-	mutex::scoped_lock lk(cacheLock);
+	boost::unique_lock<boost::mutex> lk(cacheLock);
 
 	checkReload();
 	return systemName; 
@@ -253,7 +253,7 @@ string OamCache::getSystemName()
 
 string OamCache::getModuleName()
 {
-	mutex::scoped_lock lk(cacheLock);
+	boost::unique_lock<boost::mutex> lk(cacheLock);
 
 	if (!moduleName.empty())
 		return moduleName;

@@ -60,7 +60,7 @@ void shmDoit(key_t shm_key, const string& label)
 				bi::read_only);
 			bi::offset_t memSize = 0;
 			memObj.get_size(memSize);
-			mutex::scoped_lock lk(coutMutex);
+			boost::mutex::scoped_lock lk(coutMutex);
 			cout << label << ": shm_key: " << shm_key <<
 				"; key_name: " << key_name <<
 				"; size: " << memSize << endl;
@@ -99,7 +99,7 @@ void semDoit(key_t sem_key, const string& label)
                                             bi::read_only);
 			bi::offset_t memSize = 0;
 			memObj.get_size(memSize);
-			mutex::scoped_lock lk(coutMutex);
+			boost::mutex::scoped_lock lk(coutMutex);
 			cout << label << ": sem_key: " << sem_key <<
 				"; key_name: " << key_name <<
 				"; size: " << memSize << endl;

@@ -113,7 +113,7 @@ public:
 
 	/** @brief swap
 	*/
-	void swap(Message& rhs);
+	void swap(Message& rhs) noexcept;
 
 	/** @brief lookup the message format string
 	*
@@ -149,7 +149,7 @@ private:
 
 namespace std
 {
-   template<> inline void swap<logging::Message>(logging::Message& lhs, logging::Message&rhs)
+   template<> inline void swap<logging::Message>(logging::Message& lhs, logging::Message&rhs) noexcept
    {
       lhs.swap(rhs);
    }

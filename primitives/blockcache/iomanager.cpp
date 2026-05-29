@@ -53,8 +53,8 @@
 #include <unordered_map>
 #include <unordered_set>
 #else
-#include <tr1/unordered_map>
-#include <tr1/unordered_set>
+#include <unordered_map>
+#include <unordered_set>
 #endif
 #include <set>
 #include <sys/types.h>
@@ -102,7 +102,7 @@ using namespace compress;
 #include "IDBLogger.h"
 using namespace idbdatafile;
 
-typedef tr1::unordered_set<BRM::OID_t> USOID;
+typedef std::unordered_set<BRM::OID_t> USOID;
 
 namespace primitiveprocessor
 {

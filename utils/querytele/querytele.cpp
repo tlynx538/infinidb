@@ -30,7 +30,7 @@ namespace
 {
 //It's not clear that random_generator is thread-safe, so we'll just mutex it...
 uuids::random_generator uuidgen;
-mutex uuidgenMtx;
+boost::mutex uuidgenMtx;
 }
 
 namespace querytele
@@ -39,7 +39,7 @@ namespace querytele
 /*static*/
 uuids::uuid QueryTeleClient::genUUID()
 {
-	mutex::scoped_lock lk(uuidgenMtx);
+	boost::mutex::scoped_lock lk(uuidgenMtx);
 	return uuidgen();
 }
 

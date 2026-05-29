@@ -33,7 +33,9 @@
 #include <sstream>
 #include <vector>
 #ifdef __linux__
+#ifdef __linux__
 #include <sys/sysinfo.h>
+#endif
 #include <netdb.h>
 #endif
 #include <fcntl.h>

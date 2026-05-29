@@ -595,8 +595,8 @@ bool TestRunner::truncateTest( IDBDataFile::Types filetype )
     	blk_num = m_opts.numblocks;
     }
 
-    off64_t fsize = m_file->size();
-    if( fsize != (off64_t) (blk_num * BLK_SIZE))
+    off_t fsize = m_file->size();
+    if( fsize != (off_t) (blk_num * BLK_SIZE))
     {
 		ostringstream errstr;
 		errstr << "wrong file size after truncate, " << fsize << " != " << blk_num*BLK_SIZE;
@@ -616,7 +616,7 @@ bool TestRunner::renameTest( IDBDataFile::Types type )
 	IDBFileSystem& fs = IDBFileSystem::getFs( type );
 
     // get the size before we move for compare purposes.
-	off64_t fsize_orig = fs.size( m_fname.c_str() );
+	off_t fsize_orig = fs.size( m_fname.c_str() );
 
 	// choose a path in a different directory that we know already exists
 	// and make it specific to our thread...
@@ -636,7 +636,7 @@ bool TestRunner::renameTest( IDBDataFile::Types type )
     }
 
     // now check if oldpath exists using size method
-	off64_t fsize = fs.size( m_fname.c_str() );
+	off_t fsize = fs.size( m_fname.c_str() );
     if( fsize != -1 )
     {
 		ostringstream errstr;
@@ -679,7 +679,7 @@ bool TestRunner::copyTest( IDBDataFile::Types type )
 	IDBFileSystem& fs = IDBFileSystem::getFs( type );
 
     // get the size before we copy for compare purposes.
-	off64_t fsize_orig = fs.size( m_fname.c_str() );
+	off_t fsize_orig = fs.size( m_fname.c_str() );
 
 	// choose a path in a different directory that we know already exists
 	// and make it specific to our thread...
@@ -699,7 +699,7 @@ bool TestRunner::copyTest( IDBDataFile::Types type )
     }
 
     // now check if newpath exists using size method
-	off64_t fsize = fs.size( newpath.c_str() );
+	off_t fsize = fs.size( newpath.c_str() );
     if( fsize != fsize_orig )
     {
 		ostringstream errstr;
@@ -974,8 +974,8 @@ bool TestRunner::tellTest( IDBDataFile::Types filetype )
         return false;
     }
 
-    off64_t filepos = m_file->tell();
-    if( filepos != off64_t(BLK_SIZE) )
+    off_t filepos = m_file->tell();
+    if( filepos != off_t(BLK_SIZE) )
     {
         ostringstream errstr;
         errstr << "tellTest: File position not at correct block, " << filepos << " != " << BLK_SIZE;

@@ -50,12 +50,27 @@ UnbufferedFile::UnbufferedFile(const char* fname, const char* mode, unsigned opt
 		throw std::runtime_error(oss.str());
 	}
 	// special flags we set by convention due to InfiniDB usage
-	flags |= O_LARGEFILE|O_NOATIME;
-
-	if( opts & IDBDataFile::USE_ODIRECT )
-	{
-		flags |= O_DIRECT;
-	}
+	#ifdef __linux__
+		flags |= O_LARGEFILE|O_NOATIME;
+		
+		if( opts & IDBDataFile::USE_ODIRECT )
+		{
+			flags |= O_DIRECT;
+		}
+	#elif defined(__APPLE__)
+		// O_LARGEFILE not needed on macOS (64-bit off_t by default)
+		// O_NOATIME not supported on macOS
+		// O_DIRECT not supported on macOS (use F_NOCACHE fcntl instead if needed)
+		if( opts & IDBDataFile::USE_ODIRECT )
+		{
+			// Set no caching on macOS
+			int result = fcntl(m_fd, F_NOCACHE, 1);
+			if( result == -1 )
+			{
+				// Handle error if needed
+			}
+		}
+	#endif
 
 	m_fd = ::open(fname, flags, S_IRWXU);
 	if( m_fd == -1 )
@@ -71,7 +86,7 @@ UnbufferedFile::~UnbufferedFile()
 	close();
 }
 
-ssize_t UnbufferedFile::pread(void *ptr, off64_t offset, size_t count)
+ssize_t UnbufferedFile::pread(void *ptr, off_t offset, size_t count)
 {
 	ssize_t ret;
 	int savedErrno;
@@ -149,7 +164,7 @@ ssize_t UnbufferedFile::write(const void *ptr, size_t count)
 	return ret;
 }
 
-int UnbufferedFile::seek(off64_t offset, int whence)
+int UnbufferedFile::seek(off_t offset, int whence)
 {
 	int ret;
 	int savedErrno;
@@ -170,7 +185,7 @@ int UnbufferedFile::seek(off64_t offset, int whence)
 	return ret;
 }
 
-int UnbufferedFile::truncate(off64_t length)
+int UnbufferedFile::truncate(off_t length)
 {
 	int ret;
 	int savedErrno;
@@ -193,15 +208,15 @@ int UnbufferedFile::truncate(off64_t length)
 	return ret;
 }
 
-off64_t UnbufferedFile::size()
+off_t UnbufferedFile::size()
 {
-	off64_t ret = 0;
+	off_t ret = 0;
 	int savedErrno;
 
 #ifdef _MSC_VER
 	DWORD hi = 0;
 	DWORD lo = GetFileSize(m_fd, &hi);
-	ret = off64_t(((uint64_t)hi) << 32) | lo;
+	ret = off_t(((uint64_t)hi) << 32) | lo;
 #else
 	struct stat statBuf;
 	int rc = ::fstat( m_fd, &statBuf );
@@ -216,9 +231,9 @@ off64_t UnbufferedFile::size()
 	return ret;
 }
 
-off64_t UnbufferedFile::tell()
+off_t UnbufferedFile::tell()
 {
-	off64_t ret;
+	off_t ret;
 #ifdef _MSC_VER
 	LARGE_INTEGER wRet;
 	LARGE_INTEGER dist;

@@ -34,7 +34,7 @@
 #ifdef _MSC_VER
 #include <unordered_map>
 #else
-#include <tr1/unordered_map>
+#include <unordered_map>
 #endif
 
 #include "we_brm.h"
@@ -73,7 +73,7 @@ class Log;
 // for truly long running transactions.
 struct TxnLBIDRec
 {
-    std::tr1::unordered_map<BRM::LBID_t, uint32_t> m_LBIDMap;
+    std::unordered_map<BRM::LBID_t, uint32_t> m_LBIDMap;
     uint32_t        m_lastSeqnum;
     uint32_t        m_squashedLbids;
 
@@ -390,7 +390,7 @@ public:
        return m_colOp[COMPRESSED_OP]->chunkManager()->getIsInsert(); 
    }
    
-   std::tr1::unordered_map<TxnID, SP_TxnLBIDRec_t>&  getTxnMap()
+   std::unordered_map<TxnID, SP_TxnLBIDRec_t>&  getTxnMap()
    {
 
 	return m_txnLBIDMap;
@@ -683,7 +683,7 @@ private:
 
 
     // This is a Map of sets of LBIDS for each transaction. A Transaction's list will be removed upon commit or rollback.
-    std::tr1::unordered_map<TxnID, SP_TxnLBIDRec_t> m_txnLBIDMap;
+    std::unordered_map<TxnID, SP_TxnLBIDRec_t> m_txnLBIDMap;
 
     ColumnOp*      m_colOp[TOTAL_COMPRESS_OP];          // column operations
     Dctnry*        m_dctnry[TOTAL_COMPRESS_OP];         // dictionary operations

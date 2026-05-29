@@ -282,7 +282,7 @@ private:
 
 		if ( sessionId < 0x80000000 )
 		{
-			mutex::scoped_lock lk(sessionMemMapMutex);
+			boost::mutex::scoped_lock lk(sessionMemMapMutex);
 			SessionMemMap_t::iterator mapIter =
 				sessionMemMap.find( sessionId );
 			if ( mapIter != sessionMemMap.end() )
@@ -300,7 +300,7 @@ private:
 	{
 		if ( sessionId < 0x80000000 )
 		{
-			mutex::scoped_lock lk(sessionMemMapMutex);
+			boost::mutex::scoped_lock lk(sessionMemMapMutex);
 			SessionMemMap_t::iterator mapIter =
 				sessionMemMap.find( sessionId );
 			if ( mapIter != sessionMemMap.end() )
@@ -368,7 +368,7 @@ private:
 	//...Increment the number of threads using the specified sessionId
 	static void incThreadCntPerSession(uint32_t sessionId)
 	{
-		mutex::scoped_lock lk(threadCntPerSessionMapMutex);
+		boost::mutex::scoped_lock lk(threadCntPerSessionMapMutex);
 		ThreadCntPerSessionMap_t::iterator mapIter =
 			threadCntPerSessionMap.find(sessionId);
 
@@ -388,7 +388,7 @@ private:
 	//...debugging/stats purpose, such as result graph, etc.
 	static void decThreadCntPerSession(uint32_t sessionId)
 	{
-		mutex::scoped_lock lk(threadCntPerSessionMapMutex);
+		boost::mutex::scoped_lock lk(threadCntPerSessionMapMutex);
 		ThreadCntPerSessionMap_t::iterator mapIter =
 			threadCntPerSessionMap.find(sessionId);
 
@@ -410,7 +410,7 @@ private:
 		if ( sessionId < 0x80000000 )
 		{
 			// cout << "Setting pct to 0 for session " << sessionId << endl;
-			mutex::scoped_lock lk(sessionMemMapMutex);
+			boost::mutex::scoped_lock lk(sessionMemMapMutex);
 			SessionMemMap_t::iterator mapIter = sessionMemMap.find( sessionId );
 			if ( mapIter == sessionMemMap.end() )
 			{
@@ -1147,7 +1147,7 @@ public:
             }
 
             // Update sessionMemMap entries lower than current mem % use
-            mutex::scoped_lock lk(sessionMemMapMutex);
+            boost::mutex::scoped_lock lk(sessionMemMapMutex);
             for ( SessionMemMap_t::iterator mapIter = sessionMemMap.begin();
                 mapIter != sessionMemMap.end();
                 ++mapIter )

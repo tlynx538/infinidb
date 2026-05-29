@@ -22,7 +22,7 @@
 #include <unistd.h>
 #include <stdio.h>
 #include <iostream>
-
+#include <errno.h>
 #include <boost/filesystem/path.hpp>
 #include <boost/filesystem/convenience.hpp>
 
@@ -113,13 +113,13 @@ int PosixFileSystem::rename(const char *oldpath, const char *newpath)
 	return ret;
 }
 
-off64_t PosixFileSystem::size(const char* path) const
+off_t PosixFileSystem::size(const char* path) const
 {
 	// should this use Boost??
     struct stat statBuf;
     int rc = ::stat( path, &statBuf );
 	int savedErrno = errno;
-    off64_t ret = ((rc == 0) ? statBuf.st_size : -1);
+    off_t ret = ((rc == 0) ? statBuf.st_size : -1);
 
 	if( IDBLogger::isEnabled() )
 		IDBLogger::logFSop( POSIX, "fs:size", path, this, ret);
@@ -179,10 +179,14 @@ int PosixFileSystem::copyFile(const char* srcPath, const char* destPath) const
 
 		boost::filesystem::copy_file(inPath, outPath);
 	}
-#if BOOST_VERSION >= 105200
+#ifdef __APPLE__
 	catch(boost::filesystem::filesystem_error& ex)
 #else
-	catch(boost::filesystem::basic_filesystem_error<boost::filesystem::path>& ex)
+	#if BOOST_VERSION >= 105200
+		catch(boost::filesystem::filesystem_error& ex)
+	#else
+		catch(boost::filesystem::basic_filesystem_error<boost::filesystem::path>& ex)
+	#endif
 #endif
 	{
     	std::ostringstream oss;

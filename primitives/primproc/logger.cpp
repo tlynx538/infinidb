@@ -50,7 +50,7 @@ void Logger::logMessage(const Message::MessageID mid,
                         const Message::Args& args,
                         bool  critical)
 {
-	mutex::scoped_lock lk(fLogLock);
+	boost::mutex::scoped_lock lk(fLogLock);
 	MsgMap::iterator msgIter = fMsgMap.find(mid);
 	if (msgIter == fMsgMap.end())
 		msgIter = fMsgMap.find(logging::M0000);
@@ -71,7 +71,7 @@ void Logger::logMessage(const Message::MessageID mid,
 void Logger::logInfoMessage(const Message::MessageID mid,
                         const Message::Args& args)
 {
-	mutex::scoped_lock lk(fLogLock);
+	boost::mutex::scoped_lock lk(fLogLock);
 	MsgMap::iterator msgIter = fMsgMap.find(mid);
 	if (msgIter == fMsgMap.end())
 		msgIter = fMsgMap.find(logging::M0000);

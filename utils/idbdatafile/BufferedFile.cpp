@@ -69,7 +69,7 @@ BufferedFile::~BufferedFile()
 	delete [] m_buffer;
 }
 
-ssize_t BufferedFile::pread(void *ptr, off64_t offset, size_t count)
+ssize_t BufferedFile::pread(void *ptr, off_t offset, size_t count)
 {
 	ssize_t ret = 0;
 	int savedErrno;
@@ -119,7 +119,7 @@ ssize_t BufferedFile::read(void *ptr, size_t count)
 ssize_t BufferedFile::write(const void *ptr, size_t count)
 {
 	ssize_t ret = 0;
-	off64_t offset = tell();
+	off_t offset = tell();
 	int savedErrno = 0;
 	size_t progress = 0;
 	uint8_t *ptr8 = (uint8_t *) ptr;
@@ -143,7 +143,7 @@ ssize_t BufferedFile::write(const void *ptr, size_t count)
 	return progress;
 }
 
-int BufferedFile::seek(off64_t offset, int whence)
+int BufferedFile::seek(off_t offset, int whence)
 {
 	int ret = 0;
 	int savedErrno;
@@ -161,7 +161,7 @@ int BufferedFile::seek(off64_t offset, int whence)
 	return ret;
 }
 
-int BufferedFile::truncate(off64_t length)
+int BufferedFile::truncate(off_t length)
 {
 	int ret = 0;
 	int savedErrno;
@@ -180,14 +180,14 @@ int BufferedFile::truncate(off64_t length)
 	return ret;
 }
 
-off64_t BufferedFile::size()
+off_t BufferedFile::size()
 {
 #ifdef _MSC_VER
 	return _filelengthi64(fileno(m_fp));    // Interestingly, implemented as fseek/ftell in the windows crt
 #else
 	// going to calculate size 2 ways - first, via seek
-	off64_t length = -1;
-	off64_t here;
+	off_t length = -1;
+	off_t here;
 
 	flockfile(m_fp);
 	try
@@ -210,7 +210,7 @@ off64_t BufferedFile::size()
 #endif
 }
 
-off64_t BufferedFile::tell()
+off_t BufferedFile::tell()
 {
 #ifdef _MSC_VER
 	return _ftelli64(m_fp);

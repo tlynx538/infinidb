@@ -53,13 +53,13 @@ public:
 	HdfsFile(const char* fname, const char* mode, unsigned opts);
 	/* virtual */ ~HdfsFile();
 
-	/* virtual */ ssize_t pread(void *ptr, off64_t offset, size_t count);
+	/* virtual */ ssize_t pread(void *ptr, off_t offset, size_t count);
 	/* virtual */ ssize_t read(void *ptr, size_t count);
 	/* virtual */ ssize_t write(const void *ptr, size_t count);
-	/* virtual */ int seek(off64_t offset, int whence);
-	/* virtual */ int truncate(off64_t length);
-	/* virtual */ off64_t size();
-	/* virtual */ off64_t tell();
+	/* virtual */ int seek(off_t offset, int whence);
+	/* virtual */ int truncate(off_t length);
+	/* virtual */ off_t size();
+	/* virtual */ off_t tell();
 	/* virtual */ int flush();
 	/* virtual */ time_t mtime();
 
@@ -68,7 +68,7 @@ protected:
 
 private:
 	int reopen();  // 0 is success, < 0 is failure, errno is set.
-	ssize_t real_pread(void *ptr, off64_t offset, size_t count);
+	ssize_t real_pread(void *ptr, off_t offset, size_t count);
 
 	volatile hdfsFile m_file;
 	hdfsFS   m_fs;

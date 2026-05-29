@@ -36,8 +36,8 @@
 #include <unordered_map>
 #include <unordered_set>
 #else
-#include <tr1/unordered_map>
-#include <tr1/unordered_set>
+#include <unordered_map>
+#include <unordered_set>
 #endif
 #include <boost/shared_ptr.hpp>
 #include <boost/shared_array.hpp>
@@ -285,14 +285,14 @@ private:
 	KeyStorage *ks;
 };
 
-typedef std::tr1::unordered_set<RowPosition, AggHasher, AggComparator, utils::STLPoolAllocator<RowPosition> >
+typedef std::unordered_set<RowPosition, AggHasher, AggComparator, utils::STLPoolAllocator<RowPosition> >
 	RowAggMap_t;
 
 #if defined(__GNUC__) && (__GNUC__ == 4 && __GNUC_MINOR__ < 5)
-typedef std::tr1::unordered_map<RowPosition, RowPosition, ExternalKeyHasher, ExternalKeyEq,
+typedef std::unordered_map<RowPosition, RowPosition, ExternalKeyHasher, ExternalKeyEq,
 	utils::STLPoolAllocator<std::pair<const RowPosition, RowPosition> > > ExtKeyMap_t;
 #else
-typedef std::tr1::unordered_map<RowPosition, RowPosition, ExternalKeyHasher, ExternalKeyEq,
+typedef std::unordered_map<RowPosition, RowPosition, ExternalKeyHasher, ExternalKeyEq,
 	utils::STLPoolAllocator<std::pair<RowPosition, RowPosition> > > ExtKeyMap_t;
 #endif
 

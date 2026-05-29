@@ -30,7 +30,7 @@ public:
 	/* virtual */  ~PosixFileSystem();
 
 	/* virtual */ int mkdir(const char *pathname);
-	/* virtual */ off64_t size(const char* path) const;
+	/* virtual */ off_t size(const char* path) const;
 	/* virtual */ int remove(const char *pathname);
 	/* virtual */ int rename(const char *oldpath, const char *newpath);
 	/* virtual */ bool exists(const char* pathname) const;

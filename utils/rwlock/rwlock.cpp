@@ -29,7 +29,7 @@
 #ifdef _MSC_VER
 #include <unordered_map>
 #else
-#include <tr1/unordered_map>
+#include <unordered_map>
 #endif
 
 #define NDEBUG
@@ -59,7 +59,7 @@ using namespace rwlock;
 //This mutex needs to be fully instantiated by the runtime static object
 // init mechanism or the lock in makeRWLockShmImpl() will fail
 boost::mutex instanceMapMutex;
-typedef std::tr1::unordered_map<int, RWLockShmImpl*> LockMap_t;
+typedef std::unordered_map<int, RWLockShmImpl*> LockMap_t;
 //Windows doesn't init static objects the same as Linux, so make this a ptr
 LockMap_t* lockMapPtr=0;
 

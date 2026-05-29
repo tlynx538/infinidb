@@ -64,7 +64,7 @@ HdfsRdwrMemBuffer::HdfsRdwrMemBuffer(const char* fname, const char* mode, unsign
 {
     m_fColWidth = colWidth;
 	IDBFileSystem& fs = IDBFactory::getFs( HDFS );
-    off64_t bufSize;
+    off_t bufSize;
     if (colWidth == 0)
         bufSize = DEFSIZE;
     else if (colWidth > 8)
@@ -89,7 +89,7 @@ HdfsRdwrMemBuffer::HdfsRdwrMemBuffer(const char* fname, const char* mode, unsign
 
     // cache the size first - we will use this to determine if the
     // file already exists and needs to be read into the buffer
-    off64_t size = fs.size(input.c_str());
+    off_t size = fs.size(input.c_str());
 
 	// first we will try to open the file for writing - if this fails
 	// it means we can't actually open the file for writing and need
@@ -188,7 +188,7 @@ void HdfsRdwrMemBuffer::releaseBuffer()
     m_buffer = NULL;
 }
 
-ssize_t HdfsRdwrMemBuffer::pread(void *ptr, off64_t offset, size_t count)
+ssize_t HdfsRdwrMemBuffer::pread(void *ptr, off_t offset, size_t count)
 {
     // If we've switched to a file buffer
     if (m_pFileBuffer)
@@ -196,9 +196,9 @@ ssize_t HdfsRdwrMemBuffer::pread(void *ptr, off64_t offset, size_t count)
         return m_pFileBuffer->pread(ptr, offset, count);
     }
 
-    off64_t start = min( offset, m_last );
+    off_t start = min( offset, m_last );
 
-	ssize_t bytestoread = (ssize_t)min( (off64_t)count, m_last - start );
+	ssize_t bytestoread = (ssize_t)min( (off_t)count, m_last - start );
 	if( bytestoread > 0 )
 		memcpy(ptr, &(m_buffer[start]), bytestoread);
 
@@ -227,7 +227,7 @@ void HdfsRdwrMemBuffer::checkRealloc(size_t count)
     if (m_pFileBuffer)   // already in file-backed mode
         return;
 
-	if( m_cur + static_cast<off64_t>( count ) > m_size )
+	if( m_cur + static_cast<off_t>( count ) > m_size )
 	{
 		size_t newsize;
 		if (m_size != 0) {
@@ -286,7 +286,7 @@ ssize_t HdfsRdwrMemBuffer::write(const void *ptr, size_t count)
 	return count;
 }
 
-int HdfsRdwrMemBuffer::seek(off64_t offset, int whence)
+int HdfsRdwrMemBuffer::seek(off_t offset, int whence)
 {
 	int savedErrno = 0;  // success errno
 
@@ -296,7 +296,7 @@ int HdfsRdwrMemBuffer::seek(off64_t offset, int whence)
         return m_pFileBuffer->seek(offset, whence);
     }
 
-    off64_t mod_offset = offset;
+    off_t mod_offset = offset;
 	if( whence == SEEK_CUR )
 	{
 		mod_offset += m_cur;
@@ -333,7 +333,7 @@ int HdfsRdwrMemBuffer::seek(off64_t offset, int whence)
 	return ret;
 }
 
-int HdfsRdwrMemBuffer::truncate(off64_t length)
+int HdfsRdwrMemBuffer::truncate(off_t length)
 {
 	int savedErrno = 0;
 
@@ -375,7 +375,7 @@ int HdfsRdwrMemBuffer::truncate(off64_t length)
 	return ret;
 }
 
-off64_t HdfsRdwrMemBuffer::size()
+off_t HdfsRdwrMemBuffer::size()
 {
     // If we've switched to a file buffer
     if (m_pFileBuffer)
@@ -389,7 +389,7 @@ off64_t HdfsRdwrMemBuffer::size()
     return m_last;
 }
 
-off64_t HdfsRdwrMemBuffer::tell()
+off_t HdfsRdwrMemBuffer::tell()
 {
     // If we've switched to a file buffer
     if (m_pFileBuffer)
@@ -429,7 +429,7 @@ int HdfsRdwrMemBuffer::flushImpl()
 	ssize_t ret = writeFile->write(m_buffer, m_last);
 	delete writeFile;
 
-	if( static_cast<off64_t>( ret ) != m_last )
+	if( static_cast<off_t>( ret ) != m_last )
 	{
 		ostringstream oss;
 		oss << "HdfsRdwrMemBuffer: unable to write all bytes to hdfs file " << m_fname.c_str() << ". File system full?";

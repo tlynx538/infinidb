@@ -39,7 +39,7 @@
 
 namespace
 {
-    typedef std::tr1::unordered_map<
+    typedef std::unordered_map<
         WriteEngine::RID,WriteEngine::ColExtInfEntry,WriteEngine::uint64Hasher>
         RowExtMap;
 }

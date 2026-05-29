@@ -35,7 +35,6 @@ using namespace querytele;
 #include "tupleunion.h"
 
 using namespace std;
-using namespace std::tr1;
 using namespace boost;
 using namespace execplan;
 using namespace rowgroup;
@@ -210,7 +209,7 @@ void TupleUnion::readInput(uint32_t which)
 
 				l_tmpRG.getRow(0, &tmpRow);
 				{
-					mutex::scoped_lock lk(uniquerMutex);
+					boost::mutex::scoped_lock lk(uniquerMutex);
 					getOutput(&l_outputRG, &outRow, &outRGData);
 					memUsageBefore = allocator.getMemUsage();
 					for (uint32_t i = 0; i < l_tmpRG.getRowCount(); i++, tmpRow.nextRow()) {
@@ -265,8 +264,8 @@ void TupleUnion::readInput(uint32_t which)
 			more = dl->next(it, &inRGData);
 
 	{
-		mutex::scoped_lock lock1(uniquerMutex);
-		mutex::scoped_lock lock2(sMutex);
+		boost::mutex::scoped_lock lock1(uniquerMutex);
+		boost::mutex::scoped_lock lock2(sMutex);
 		if (!distinct && l_outputRG.getRowCount() > 0)
 			output->insert(outRGData);
 		if (distinct) {
@@ -353,7 +352,7 @@ void TupleUnion::addToOutput(Row *r, RowGroup *rg, bool keepit,
 	fRowsReturned++;
 	if (rg->getRowCount() == 8192) {
 		{
-			mutex::scoped_lock lock(sMutex);
+			boost::mutex::scoped_lock lock(sMutex);
 			output->insert(data);
 		}
 		data = RGData(*rg);
@@ -742,7 +741,7 @@ void TupleUnion::run()
 {
 	uint32_t i;
 
-	mutex::scoped_lock lk(jlLock);
+	boost::mutex::scoped_lock lk(jlLock);
 	if (runRan)
 		return;
 	runRan = true;
@@ -776,7 +775,7 @@ void TupleUnion::run()
 void TupleUnion::join()
 {
 	uint32_t i;
-	mutex::scoped_lock lk(jlLock);
+	boost::mutex::scoped_lock lk(jlLock);
 	Uniquer_t::iterator it;
 
 	if (joinRan)

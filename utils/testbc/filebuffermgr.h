@@ -28,7 +28,7 @@
 #include "blocksize.h"
 #include "filebuffer.h"
 #include "rwlock_local.h"
-#include <tr1/unordered_set>
+#include <unordered_set>
 #include <boost/thread.hpp>
 
 /**
@@ -93,8 +93,8 @@ class FileBufferMgr {
 
 public:
 
-	typedef std::tr1::unordered_set<HashObject_t, bcHasher, bcEqual> filebuffer_uset_t;
-	typedef std::tr1::unordered_set<HashObject_t, bcHasher, bcEqual>::const_iterator filebuffer_uset_iter_t; 
+	typedef std::std::unordered_set<HashObject_t, bcHasher, bcEqual> filebuffer_uset_t;
+	typedef std::std::unordered_set<HashObject_t, bcHasher, bcEqual>::const_iterator filebuffer_uset_iter_t; 
 	typedef std::pair<filebuffer_uset_t::iterator, bool> filebuffer_pair_t; // return type for insert
 
 	typedef std::vector<uint32_t> intvec_t; 

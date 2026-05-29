@@ -201,8 +201,8 @@ TupleBPS::TupleBPS(const pColStep& rhs, const JobInfo& jobInfo) :
 	extentSize = rhs.extentSize;
 
 	scannedExtents = rhs.extents;
-	extentsMap[fOid] = tr1::unordered_map<int64_t, EMEntry>();
-	tr1::unordered_map<int64_t, EMEntry> &ref = extentsMap[fOid];
+	extentsMap[fOid] = std::unordered_map<int64_t, EMEntry>();
+	std::unordered_map<int64_t, EMEntry> &ref = extentsMap[fOid];
 	for (uint32_t z = 0; z < rhs.extents.size(); z++)
 		ref[rhs.extents[z].range.start] = rhs.extents[z];
 
@@ -287,8 +287,8 @@ TupleBPS::TupleBPS(const pColScanStep& rhs, const JobInfo& jobInfo) :
 
 	/* These lines are obsoleted by initExtentMarkers.  Need to remove & retest. */
 	scannedExtents = rhs.extents;
-	extentsMap[fOid] = tr1::unordered_map<int64_t, EMEntry>();
-	tr1::unordered_map<int64_t, EMEntry> &ref = extentsMap[fOid];
+	extentsMap[fOid] = std::unordered_map<int64_t, EMEntry>();
+	std::unordered_map<int64_t, EMEntry> &ref = extentsMap[fOid];
 	for (uint32_t z = 0; z < rhs.extents.size(); z++)
 		ref[rhs.extents[z].range.start] = rhs.extents[z];
 
@@ -560,8 +560,8 @@ void TupleBPS::setBPP(JobStep* jobStep)
 		else
 			fBPP->addFilterStep(*pcsp);
 
-		extentsMap[pcsp->fOid] = tr1::unordered_map<int64_t, EMEntry>();
-		tr1::unordered_map<int64_t, EMEntry> &ref = extentsMap[pcsp->fOid];
+		extentsMap[pcsp->fOid] = std::unordered_map<int64_t, EMEntry>();
+		std::unordered_map<int64_t, EMEntry> &ref = extentsMap[pcsp->fOid];
 		for (uint32_t z = 0; z < pcsp->extents.size(); z++)
 			ref[pcsp->extents[z].range.start] = pcsp->extents[z];
 
@@ -579,8 +579,8 @@ void TupleBPS::setBPP(JobStep* jobStep)
 		{
 			fBPP->addFilterStep(*pcss, lastScannedLBID);
 
-			extentsMap[pcss->fOid] = tr1::unordered_map<int64_t, EMEntry>();
-			tr1::unordered_map<int64_t, EMEntry> &ref = extentsMap[pcss->fOid];
+			extentsMap[pcss->fOid] = std::unordered_map<int64_t, EMEntry>();
+			std::unordered_map<int64_t, EMEntry> &ref = extentsMap[pcss->fOid];
 			for (uint32_t z = 0; z < pcss->extents.size(); z++)
 				ref[pcss->extents[z].range.start] = pcss->extents[z];
 
@@ -663,8 +663,8 @@ void TupleBPS::setProjectBPP(JobStep* jobStep1, JobStep* jobStep2)
 			else
 				fBPP->addProjectStep(*pcsp);
 
-			extentsMap[pcsp->fOid] = tr1::unordered_map<int64_t, EMEntry>();
-			tr1::unordered_map<int64_t, EMEntry> &ref = extentsMap[pcsp->fOid];
+			extentsMap[pcsp->fOid] = std::unordered_map<int64_t, EMEntry>();
+			std::unordered_map<int64_t, EMEntry> &ref = extentsMap[pcsp->fOid];
 			for (uint32_t z = 0; z < pcsp->extents.size(); z++)
 				ref[pcsp->extents[z].range.start] = pcsp->extents[z];
 
@@ -865,7 +865,7 @@ void TupleBPS::prepCasualPartitioning()
 {
 	uint32_t i;
 	int64_t min, max, seq;
-	mutex::scoped_lock lk(cpMutex);
+	boost::mutex::scoped_lock lk(cpMutex);
 
 	for (i = 0; i < scannedExtents.size(); i++) {
 		if (fOid >= 3000) {
@@ -885,7 +885,7 @@ void TupleBPS::prepCasualPartitioning()
 bool TupleBPS::goodExtentCount()
 {
 	uint32_t eCount = extentsMap.begin()->second.size();
-	map<CalpontSystemCatalog::OID, tr1::unordered_map<int64_t, EMEntry> >
+	map<CalpontSystemCatalog::OID, std::unordered_map<int64_t, EMEntry> >
 		::iterator it;
 
 	for (it = extentsMap.begin(); it != extentsMap.end(); ++it)
@@ -900,12 +900,12 @@ void TupleBPS::initExtentMarkers()
 	lastExtent.resize(numDBRoots);
 	lastScannedLBID.resize(numDBRoots);
 
-	tr1::unordered_map<int64_t, struct BRM::EMEntry> &ref = extentsMap[fOid];
-	tr1::unordered_map<int64_t, struct BRM::EMEntry>::iterator it;
+	std::unordered_map<int64_t, struct BRM::EMEntry> &ref = extentsMap[fOid];
+	std::unordered_map<int64_t, struct BRM::EMEntry>::iterator it;
 
 	// Map part# and seg# to an extent count per segment file.
 	// Part# is 32 hi order bits of key, seg# is 32 lo order bits
-	std::tr1::unordered_map<uint64_t,int> extentCountPerDbFile;
+	std::unordered_map<uint64_t,int> extentCountPerDbFile;
 
 	scannedExtents.clear();
 	for (it = ref.begin(); it != ref.end(); ++it)
@@ -1011,8 +1011,8 @@ void TupleBPS::reloadExtentLists()
 		const vector<EMEntry> &extents = cc->getExtents();
 		oid = cc->getOID();
 
-		extentsMap[oid] = tr1::unordered_map<int64_t, struct BRM::EMEntry>();
-		tr1::unordered_map<int64_t, struct BRM::EMEntry> &mref = extentsMap[oid];
+		extentsMap[oid] = std::unordered_map<int64_t, struct BRM::EMEntry>();
+		std::unordered_map<int64_t, struct BRM::EMEntry> &mref = extentsMap[oid];
 		for (j = 0; j < extents.size(); j++)
 			mref[extents[j].range.start] = extents[j];
 	}
@@ -1025,8 +1025,8 @@ void TupleBPS::reloadExtentLists()
 		const vector<EMEntry> &extents = cc->getExtents();
 		oid = cc->getOID();
 
-		extentsMap[oid] = tr1::unordered_map<int64_t, struct BRM::EMEntry>();
-		tr1::unordered_map<int64_t, struct BRM::EMEntry> &mref = extentsMap[oid];
+		extentsMap[oid] = std::unordered_map<int64_t, struct BRM::EMEntry>();
+		std::unordered_map<int64_t, struct BRM::EMEntry> &mref = extentsMap[oid];
 		for (j = 0; j < extents.size(); j++)
 			mref[extents[j].range.start] = extents[j];
 	}
@@ -2903,7 +2903,7 @@ void TupleBPS::addCPPredicates(uint32_t OID, const vector<int64_t> &vals, bool i
 				return;
 
 			// @bug 2989, use correct extents
-			tr1::unordered_map<int64_t, struct BRM::EMEntry> *extentsPtr = NULL;
+			std::unordered_map<int64_t, struct BRM::EMEntry> *extentsPtr = NULL;
 			vector<struct BRM::EMEntry> extents;  // in case the extents of OID is not in Map
 
 			// TODO: store the sorted vectors from the pcolscans/steps as a minor optimization
@@ -2914,8 +2914,8 @@ void TupleBPS::addCPPredicates(uint32_t OID, const vector<int64_t> &vals, bool i
 				extentsPtr = &extentsMap[OID];
 			}
 			else if (dbrm.getExtents(OID, extents) == 0) {
-				extentsMap[OID] = tr1::unordered_map<int64_t, struct BRM::EMEntry>();
-				tr1::unordered_map<int64_t, struct BRM::EMEntry> &mref = extentsMap[OID];
+				extentsMap[OID] = std::unordered_map<int64_t, struct BRM::EMEntry>();
+				std::unordered_map<int64_t, struct BRM::EMEntry> &mref = extentsMap[OID];
 				for (uint32_t z = 0; z < extents.size(); z++)
 					mref[extents[z].range.start] = extents[z];
 				extentsPtr = &mref;

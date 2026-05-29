@@ -1092,7 +1092,7 @@ int ChunkManager::openFile(CompFileData* fileData, const char* mode, int colWidt
 // (ex __LINE__); this is used for logging error messages.  Likewise, filename
 // is used for logging any error message.
 //------------------------------------------------------------------------------
-int ChunkManager::setFileOffset(IDBDataFile* pFile, const string& fileName, off64_t offset, int ln) const
+int ChunkManager::setFileOffset(IDBDataFile* pFile, const string& fileName, off_t offset, int ln) const
 {
     int rc = NO_ERROR;
     if (pFile->seek(offset, SEEK_SET) != 0) rc = ERR_COMP_SET_OFFSET;

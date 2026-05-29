@@ -72,7 +72,7 @@ HdfsRdwrFileBuffer::HdfsRdwrFileBuffer(const char* fname, const char* mode, unsi
 
 	// cache the size first - we will use this to determine if the
 	// file already exists and needs to be read into the buffer
-	off64_t size = fs.size(input.c_str());
+	off_t size = fs.size(input.c_str());
 
 	// first we will try to open the file for writing - if this fails
 	// it means we can't actually open the file for writing and need
@@ -188,7 +188,7 @@ HdfsRdwrFileBuffer::~HdfsRdwrFileBuffer()
 	close();
 }
 
-ssize_t HdfsRdwrFileBuffer::pread(void *ptr, off64_t offset, size_t count)
+ssize_t HdfsRdwrFileBuffer::pread(void *ptr, off_t offset, size_t count)
 {
 	return m_buffer->pread(ptr, offset, count);
 }
@@ -204,23 +204,23 @@ ssize_t HdfsRdwrFileBuffer::write(const void *ptr, size_t count)
     return m_buffer->write(ptr, count);
 }
 
-int HdfsRdwrFileBuffer::seek(off64_t offset, int whence)
+int HdfsRdwrFileBuffer::seek(off_t offset, int whence)
 {
 	return m_buffer->seek(offset, whence);
 }
 
-int HdfsRdwrFileBuffer::truncate(off64_t length)
+int HdfsRdwrFileBuffer::truncate(off_t length)
 {
 	m_dirty = true;
 	return m_buffer->truncate(length);
 }
 
-off64_t HdfsRdwrFileBuffer::size()
+off_t HdfsRdwrFileBuffer::size()
 {
 	return m_buffer->size();
 }
 
-off64_t HdfsRdwrFileBuffer::tell()
+off_t HdfsRdwrFileBuffer::tell()
 {
 	return m_buffer->tell();
 }

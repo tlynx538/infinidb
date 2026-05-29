@@ -37,7 +37,9 @@
 #include <list>
 #include <sys/statvfs.h> 
 #include <stdio.h> 
+#ifdef __linux__
 #include <sys/sysinfo.h>
+#endif
 #include <string>
 #include <sys/shm.h>
 #include <sys/wait.h>

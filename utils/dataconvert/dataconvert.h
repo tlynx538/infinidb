@@ -24,7 +24,7 @@
 
 #ifndef DATACONVERT_H
 #define DATACONVERT_H
-
+//#include <any>
 #include <unistd.h>
 #include <string>
 #include <boost/any.hpp>
@@ -42,62 +42,49 @@
 #include "columnresult.h"
 #include "exceptclasses.h"
 
-// remove this block if the htonll is defined in library
-#ifdef __linux__
-#include <endian.h>
-#if __BYTE_ORDER == __BIG_ENDIAN       // 4312
-inline uint64_t htonll(uint64_t n)
-{ return n; }
-#elif __BYTE_ORDER == __LITTLE_ENDIAN  // 1234
-inline uint64_t htonll(uint64_t n)
-{
-return ((((uint64_t) htonl(n & 0xFFFFFFFFLLU)) << 32) | (htonl((n & 0xFFFFFFFF00000000LLU) >> 32)));
-}
-#else  // __BYTE_ORDER == __PDP_ENDIAN    3412
-inline uint64_t htonll(uint64_t n);
-// don't know 34127856 or 78563412, hope never be required to support this byte order.
+#ifndef EXPORT
+    #if defined(_MSC_VER) && defined(xxxDATACONVERT_DLLEXPORT)
+        #define EXPORT __declspec(dllexport)
+    #else
+        #define EXPORT
+    #endif
 #endif
-#else //!__linux__
-#if _MSC_VER < 1600
-//Assume we're on little-endian
-inline uint64_t htonll(uint64_t n)
-{
-return ((((uint64_t) htonl(n & 0xFFFFFFFFULL)) << 32) | (htonl((n & 0xFFFFFFFF00000000ULL) >> 32)));
-}
-#endif //_MSC_VER
-#endif //__linux__
 
-// this method evalutes the uint64 that stores a char[] to expected value
+
+// ================================================================
+// Modern htonll / ntohll handling (fixed for macOS)
+// ================================================================
+
+#if defined(__APPLE__)
+    #include <libkern/OSByteOrder.h>
+    #define htonll(x) OSSwapHostToBigInt64(x)
+    #define ntohll(x) OSSwapBigToHostInt64(x)
+#elif defined(__linux__) || defined(__ANDROID__)
+    #include <endian.h>
+    #if __BYTE_ORDER == __BIG_ENDIAN
+        #define htonll(x) (x)
+        #define ntohll(x) (x)
+    #else
+        #define htonll(x) __bswap_64(x)
+        #define ntohll(x) __bswap_64(x)
+    #endif
+#elif defined(_MSC_VER)
+    // Windows already provides htonll in winsock2.h
+#endif
+
+// this method evaluates the uint64 that stores a char[] to expected value
 inline uint64_t uint64ToStr(uint64_t n)
-{ return htonll(n); }
+{
+    return htonll(n);
+}
 
-
-#if defined(_MSC_VER) && defined(xxxDATACONVERT_DLLEXPORT)
-#define EXPORT __declspec(dllexport)
-#else
-#define EXPORT
-#endif
+// ================================================================
 
 const int64_t IDB_pow[19] = {
-1,
-10,
-100,
-1000,
-10000,
-100000,
-1000000,
-10000000,
-100000000,
-1000000000,
-10000000000LL,
-100000000000LL,
-1000000000000LL,
-10000000000000LL,
-100000000000000LL,
-1000000000000000LL,
-10000000000000000LL,
-100000000000000000LL,
-1000000000000000000LL
+    1, 10, 100, 1000, 10000, 100000, 1000000, 10000000, 100000000, 1000000000,
+    10000000000LL, 100000000000LL, 1000000000000LL, 10000000000000LL,
+    100000000000000LL, 1000000000000000LL, 10000000000000000LL,
+    100000000000000000LL, 1000000000000000000LL
 };
 
 
@@ -321,7 +308,7 @@ public:
      * @param data the columns string representation of it's data
      */
     EXPORT static boost::any convertColumnData( const execplan::CalpontSystemCatalog::ColType& colType,
-                                                  const std::string& dataOrig, bool& bSaturate,
+                                                const std::string& dataOrig, bool& bSaturate,
                                                 bool nulFlag = false, bool noRoundup = false, bool isUpdate = false);
 
    /**

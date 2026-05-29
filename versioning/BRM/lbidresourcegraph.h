@@ -30,7 +30,7 @@
 #include <map>
 #include <set>
 #ifndef _MSC_VER
-#include <tr1/unordered_set>
+#include <unordered_set>
 #else
 #include <unordered_set>
 #endif
@@ -53,7 +53,7 @@ class LBIDResourceGraph
 {
 
 	public:
-		typedef std::tr1::unordered_set<ResourceNode *, RNHasher, RNEquals> RNodes_t;
+		typedef std::unordered_set<ResourceNode *, RNHasher, RNEquals> RNodes_t;
 
 		EXPORT LBIDResourceGraph();
 		EXPORT ~LBIDResourceGraph();

@@ -64,7 +64,7 @@ struct PTLogs{
 
 typedef PTLogs PTLogs_t;
 typedef boost::shared_ptr<PTLogs_t> SPPTLogs_t;
-typedef std::tr1::unordered_map<pthread_t, SPPTLogs_t> PTLogsMap_t;
+typedef std::std::unordered_map<pthread_t, SPPTLogs_t> PTLogsMap_t;
 
 PTLogsMap_t gFDList;
 SPPTLogs_t gLogFD;

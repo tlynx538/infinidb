@@ -35,8 +35,8 @@ public:
 	static void logOpen(IDBDataFile::Types type, const char* fname, const char* mode, unsigned opts, IDBDataFile* ret);
 	static void logNoArg(const std::string& fname, const IDBDataFile* ptr, const char* op, int ret);
 	static void logRW(const char* op, const std::string& fname, const IDBDataFile* ptr, size_t offset, size_t count, size_t bytesRead);
-	static void logSeek(const std::string& fname, const IDBDataFile* ptr, off64_t offset, int whence, int ret);
-	static void logTruncate(const std::string& fname, const IDBDataFile* ptr, off64_t length, int ret);
+	static void logSeek(const std::string& fname, const IDBDataFile* ptr, off_t offset, int whence, int ret);
+	static void logTruncate(const std::string& fname, const IDBDataFile* ptr, off_t length, int ret);
 	static void logSize(const std::string& fname, const IDBDataFile* ptr, long long ret);
 
 	static void logFSop(IDBFileSystem::Types type, const char* op, const char *pathname, const IDBFileSystem* ptr, long long ret);

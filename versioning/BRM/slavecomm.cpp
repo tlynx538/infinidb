@@ -26,10 +26,19 @@
 #include <fcntl.h>
 #include <cstdio>
 #include <ctime>
+#ifdef __APPLE__
+#include <sys/sysctl.h>
+#include <libproc.h>
+#endif
 #ifdef _MSC_VER
 #include <io.h>
 #include <psapi.h>
 #endif
+
+
+#include "brmtypes.h"
+#include "extentmap.h"
+#include "slavedbrmnode.h"
 
 #include "messagequeue.h"
 #include "bytestream.h"
@@ -45,6 +54,11 @@
 using namespace std;
 using namespace messageqcpp;
 using namespace idbdatafile;
+
+typedef uint32_t OID_t;
+typedef uint64_t LBID_t;
+typedef uint32_t HWM_t;
+typedef uint32_t VER_t;
 
 namespace {
 void timespec_sub(const struct timespec &tv1,
@@ -2057,6 +2071,7 @@ void SlaveComm::do_ownerCheck(ByteStream& msg)
 }
 
 //FIXME: needs to be refactored along with SessionManagerServer::lookupProcessStatus()
+//FIXME: needs to be refactored along with SessionManagerServer::lookupProcessStatus()
 #if defined(__linux__)
 bool SlaveComm::processExists(const uint32_t pid, const string& pname)
 {
@@ -2086,9 +2101,7 @@ bool SlaveComm::processExists(const uint32_t pid, const string& pname)
 	return true;
 }
 
-
 #elif defined(_MSC_VER)
-//FIXME
 bool SlaveComm::processExists(const uint32_t pid, const string& pname)
 {
 	boost::mutex::scoped_lock lk(fPidMemLock);	
@@ -2134,15 +2147,33 @@ bool SlaveComm::processExists(const uint32_t pid, const string& pname)
 	}
 	return false;
 }
-#elif defined(__FreeBSD__)
-//FIXME
+
+#elif defined(__APPLE__)
 bool SlaveComm::processExists(const uint32_t pid, const string& pname)
 {
+    struct kinfo_proc proc;
+    size_t proc_size = sizeof(proc);
+    int mib[4] = { CTL_KERN, KERN_PROC, KERN_PROC_PID, (int)pid };
+
+    if (sysctl(mib, 4, &proc, &proc_size, NULL, 0) == -1 || proc_size == 0) {
+        return false;
+    }
+
+    string proc_name = proc.kp_proc.p_comm;
+    return (proc_name == pname);
+}
+
+#elif defined(__FreeBSD__)
+bool SlaveComm::processExists(const uint32_t pid, const string& pname)
+{
+	// FreeBSD implementation
 	return false;
 }
+
 #else
 #error Need to port processExists()
 #endif
+
 
 void SlaveComm::do_dmlLockLBIDRanges(ByteStream &msg)
 {

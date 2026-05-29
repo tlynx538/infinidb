@@ -35,7 +35,7 @@
 #include <boost/shared_ptr.hpp>
 #include <boost/scoped_ptr.hpp>
 #ifndef _MSC_VER
-#include <tr1/unordered_map>
+#include <unordered_map>
 #else
 #include <unordered_map>
 #endif
@@ -55,7 +55,7 @@
 
 namespace primitiveprocessor
 {
-typedef std::tr1::unordered_map<int64_t, BRM::VSSData> VSSCache;
+typedef std::std::unordered_map<int64_t, BRM::VSSData> VSSCache;
 };
 
 #include "primitiveserver.h"
@@ -234,11 +234,11 @@ class BatchPrimitiveProcessor
 		bool hasRowGroup;
 
 		/* Rowgroups + join */
-		typedef std::tr1::unordered_multimap<uint64_t, uint32_t,
+		typedef std::std::unordered_multimap<uint64_t, uint32_t,
 				joiner::TupleJoiner::hasher, std::equal_to<uint64_t>,
 				utils::SimpleAllocator<std::pair<const uint64_t, uint32_t> > > TJoiner;
 
-		typedef std::tr1::unordered_multimap<joiner::TypelessData,
+		typedef std::std::unordered_multimap<joiner::TypelessData,
 				uint32_t, joiner::TupleJoiner::hasher> TLJoiner;
 
 		bool generateJoinedRowGroup(rowgroup::Row &baseRow, const uint32_t depth = 0);

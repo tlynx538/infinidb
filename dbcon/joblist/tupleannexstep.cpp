@@ -25,7 +25,7 @@
 #ifdef _MSC_VER
 #include <unordered_set>
 #else
-#include <tr1/unordered_set>
+#include <unordered_set>
 #endif
 using namespace std;
 
@@ -78,7 +78,7 @@ struct TAEq {
 	bool operator()(const rowgroup::Row::Pointer &, const rowgroup::Row::Pointer &) const;
 };
 //TODO:  Generalize these and put them back in utils/common/hasher.h
-typedef tr1::unordered_set<rowgroup::Row::Pointer, TAHasher, TAEq,
+typedef std::unordered_set<rowgroup::Row::Pointer, TAHasher, TAEq,
 							STLPoolAllocator<rowgroup::Row::Pointer> > DistinctMap_t;
 };
 

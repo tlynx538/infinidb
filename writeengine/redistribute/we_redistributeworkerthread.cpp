@@ -615,7 +615,7 @@ int RedistributeWorkerThread::sendData()
 					bs.restart();
 					bs << (ByteStream::byte) WriteEngine::WE_SVR_REDISTRIBUTE;
    				 	bs.append((const ByteStream::byte*) &header, sizeof(header));
-   				 	bs << (size_t) bytesSend;
+   				 	bs << (uint64_t) bytesSend;
 					bs.append((const ByteStream::byte*) chunk, bytesSend);
    				 	fMsgQueueClient->write(bs);
 
@@ -947,7 +947,7 @@ bool RedistributeWorkerThread::checkDataTransferAck(SBS& sbs, size_t size)
 		//const RedistributeMsgHeader* h = (const RedistributeMsgHeader*) sbs->buf();
 		sbs->advance(sizeof(RedistributeMsgHeader));
 		size_t ack;
-		*sbs >> ack;
+                *sbs >> (uint32_t&) ack;
 
 		if (ack != size)
 		{
@@ -1176,7 +1176,7 @@ void RedistributeWorkerThread::handleData()
 		fBs.restart();
 		fBs << (ByteStream::byte) WriteEngine::WE_SVR_REDISTRIBUTE;  // dummy, keep for now.
 		fBs.append((const ByteStream::byte*) &fMsgHeader, sizeof(fMsgHeader));
-		fBs << ((size_t) -1);
+		fBs << (uint64_t) -1;
 		fIOSocket.write(fBs);
 	}
 
@@ -1196,7 +1196,7 @@ void RedistributeWorkerThread::handleDataInit()
 	fBs.restart();
 	fBs << (ByteStream::byte) WriteEngine::WE_SVR_REDISTRIBUTE;  // dummy, keep for now.
 	fBs.append((const ByteStream::byte*) &fMsgHeader, sizeof(fMsgHeader));
-	fBs << size;
+	fBs << (uint64_t) size;
 
 	// finish the hand shaking
 	fIOSocket.write(fBs);
@@ -1332,7 +1332,7 @@ void RedistributeWorkerThread::handleDataStart(SBS& sbs, size_t& size)
 	fBs.restart();
 	fBs << (ByteStream::byte) WriteEngine::WE_SVR_REDISTRIBUTE;  // dummy, keep for now.
 	fBs.append((const ByteStream::byte*) &fMsgHeader, sizeof(fMsgHeader));
-	fBs << size;
+	fBs << (uint64_t) size;
 	fIOSocket.write(fBs);
 
 	// reset to count the data received
@@ -1348,7 +1348,7 @@ void RedistributeWorkerThread::handleDataCont(SBS& sbs, size_t& size)
 	try
 	{
 		size_t bytesRcvd = 0;
-		*sbs >> bytesRcvd;
+		*sbs >> (uint64_t&) bytesRcvd;
 
 		if (bytesRcvd != sbs->length())
 		{
@@ -1393,7 +1393,7 @@ void RedistributeWorkerThread::handleDataCont(SBS& sbs, size_t& size)
 	fBs.restart();
 	fBs << (ByteStream::byte) WriteEngine::WE_SVR_REDISTRIBUTE;  // dummy, keep for now.
 	fBs.append((const ByteStream::byte*) &fMsgHeader, sizeof(fMsgHeader));
-	fBs << ack;
+	fBs << (uint32_t) ack;
 	fIOSocket.write(fBs);
 }
 
@@ -1409,7 +1409,7 @@ void RedistributeWorkerThread::handleDataFinish(SBS& sbs, size_t& size)
 	try
 	{
 		size_t fileSize = 0;
-		*sbs >> fileSize;
+		*sbs >> (uint64_t&) fileSize;
 
 		if (fileSize != size)
 		{
@@ -1440,7 +1440,7 @@ void RedistributeWorkerThread::handleDataFinish(SBS& sbs, size_t& size)
 	fBs.restart();
 	fBs << (ByteStream::byte) WriteEngine::WE_SVR_REDISTRIBUTE;  // dummy, keep for now.
 	fBs.append((const ByteStream::byte*) &fMsgHeader, sizeof(fMsgHeader));
-	fBs << ack;
+	fBs << (uint32_t) ack;
 	fIOSocket.write(fBs);
 }
 
@@ -1453,7 +1453,7 @@ void RedistributeWorkerThread::handleDataCommit(SBS& sbs, size_t& size)
 	fBs.restart();
 	fBs << (ByteStream::byte) WriteEngine::WE_SVR_REDISTRIBUTE;  // dummy, keep for now.
 	fBs.append((const ByteStream::byte*) &fMsgHeader, sizeof(fMsgHeader));
-	fBs << ack;
+	fBs << (uint32_t) ack;
 	fIOSocket.write(fBs);
 }
 
@@ -1480,7 +1480,7 @@ void RedistributeWorkerThread::handleDataAbort(SBS& sbs, size_t& size)
 	fBs.restart();
 	fBs << (ByteStream::byte) WriteEngine::WE_SVR_REDISTRIBUTE;  // dummy, keep for now.
 	fBs.append((const ByteStream::byte*) &fMsgHeader, sizeof(fMsgHeader));
-	fBs << ack;
+	fBs << (uint32_t) ack;
 	fIOSocket.write(fBs);
 }
 
